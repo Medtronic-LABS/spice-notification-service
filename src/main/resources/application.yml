@@ -1,0 +1,57 @@
+server:
+   servlet:
+     contextPath: /notification-service
+   port: 8084
+
+#DB Config
+spring:
+   application:
+      name: notification
+   main:
+      allow-bean-definition-overriding: true
+   datasource:
+      driver-class-name: org.postgresql.Driver
+      url: jdbc:postgresql://mypostgres:5432/telecounselor?serverTimezone=UTC
+      username : postgres
+      password : root
+   servlet:
+      multipart:
+         max-file-size: 15MB
+         max-request-size: 15MB
+   jpa:
+     show-sql: true
+     properties:
+         hibernate:
+            dialect: org.hibernate.dialect.PostgreSQLDialect
+            format_sql: true
+eureka:
+   client:
+      serviceUrl:
+         defaultZone: http://servicediscovery:8761/eureka/
+       
+application:
+    name: tms-service
+
+logging:
+   file: ${LOG_PATH:/usr/local/telecounselor/log/TelecounselorNotificationService.log}
+   pattern:
+      console: '%clr(%d{yyyy-MM-dd HH:mm:ss}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}'
+      file: '%clr(%d{yyyy-MM-dd HH:mm:ss}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}'
+   level:
+      org.springframework: WARN
+      org.hibernate: WARN
+
+app:
+   url: http://localhost
+   sendgrid-apikey: 1234
+   mail-from: ${MAIL_FROM:MDTLabs <no-reply@mdtlabs.com>}
+   mail-host: ${MAIL_HOST:smtp.gmail.com}
+   mail-port: ${MAIL_PORT:587}
+   mail-user: ${MAIL_USER:tamilarasisk13@gmail.com}
+   mail-password: ${MAIL_PASSWORD:qigsftjutybewehj}
+   mail-send: ${MAIL_SEND:true}
+   file-path: ${FILE_DIR_PATH}
+   user-role: ${USER_ROLE:TELE_USER}
+   admin-role: ${ADMIN_ROLE:TELE_ADMIN}
+   public-key: public_key.der
+   private-key: private_key.der
