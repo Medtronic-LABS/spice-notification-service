@@ -1,33 +1,29 @@
-package com.project.telecounselor.service.impl;
+package com.mdtlabs.coreplatform.notificationservice.service.impl;
 
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.project.telecounselor.common.Constants;
-import com.project.telecounselor.model.dto.EmailDTO;
-import com.project.telecounselor.model.entity.Notification;
-import com.project.telecounselor.repository.NotificationRepository;
-import com.project.telecounselor.service.NotificationService;
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.logger.Logger;
+import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.common.model.entity.Notification;
+import com.mdtlabs.coreplatform.notificationservice.repository.NotificationRepository;
+import com.mdtlabs.coreplatform.notificationservice.service.NotificationService;
 
 /**
  * <p>
  * This service class contain all the business logic for notification module and
  * perform all the notification operation here.
  * </p>
- * 
+ *
  * @author VigneshKumar created on July 22, 2022
  */
 @Service
 public class NotificationServiceImpl implements NotificationService {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(NotificationServiceImpl.class);
 
 	private ExecutorService executor;
 
@@ -77,17 +73,18 @@ public class NotificationServiceImpl implements NotificationService {
 	@Override
 	public String createNotificationAndSendEmail(EmailDTO email, String sendStatus) {
 		try {
-			Notification notification = new Notification(email.getSubject(), email.getBody(), email.getToMails());
-			notification.setStatus(Constants.ERROR.equalsIgnoreCase(sendStatus) ? Constants.NOTIFICAION_STATUS_FAILED
-					: Constants.NOTIFICAION_STATUS_PROCESSED);
+			Notification notification = new Notification(email.getSubject(),
+				email.getBody(), email.getToMails());
+			notification.setStatus(Constants.ERROR.equalsIgnoreCase(sendStatus) 
+				? Constants.NOTIFICAION_STATUS_FAILED : Constants.NOTIFICAION_STATUS_PROCESSED);
 			if (null != saveNotification(notification)) {
 				return Constants.SUCCESS;
 			} else {
-				LOGGER.info("Error while saving notification for email");
+				Logger.logInfo(Constants.SAVING_EMAIL_NOTIFICATION_ERROR);
 				return Constants.ERROR;
 			}
 		} catch (Exception error) {
-			LOGGER.error("Error while sending email : " + error);
+			Logger.logError(error);
 			return Constants.ERROR;
 		}
 	}
@@ -108,9 +105,4 @@ public class NotificationServiceImpl implements NotificationService {
 		executor.execute(runnable);
 	}
 
-	@Override
-	public List<Map<String, Object>> getNotificationMessagesByUserMail(String toEmail) {
-		// TODO Auto-generated method stub
-		return null;
-	}
 }

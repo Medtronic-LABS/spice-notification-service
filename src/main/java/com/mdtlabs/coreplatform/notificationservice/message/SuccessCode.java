@@ -1,11 +1,11 @@
-package com.project.telecounselor.message;
+package com.mdtlabs.coreplatform.notificationservice.message;
 
 /**
  * <p>
  * Success code to fetch message from property. Property
  * file(application.property) present in resource folder.
  * </p>
- * 
+ *
  * @author Vigneshkumar created on Jun 30, 2022
  *
  */

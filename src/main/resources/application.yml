@@ -1,17 +1,17 @@
 server:
    servlet:
-     contextPath: /notification-service
+     contextPath: /
    port: 8084
 
 #DB Config
 spring:
    application:
-      name: notification
+      name: notification-service
    main:
       allow-bean-definition-overriding: true
    datasource:
       driver-class-name: org.postgresql.Driver
-      url: jdbc:postgresql://mypostgres:5432/telecounselor?serverTimezone=UTC
+      url: jdbc:postgresql://mypostgres:5432/spice?serverTimezone=UTC
       username : postgres
       password : root
    servlet:
@@ -24,22 +24,32 @@ spring:
          hibernate:
             dialect: org.hibernate.dialect.PostgreSQLDialect
             format_sql: true
+   enable:
+     scheduling:
+       email: false
+       sms: false
+       
 eureka:
    client:
       serviceUrl:
          defaultZone: http://servicediscovery:8761/eureka/
-       
-application:
-    name: tms-service
 
 logging:
-   file: ${LOG_PATH:/usr/local/telecounselor/log/TelecounselorNotificationService.log}
+   file: ${LOG_PATH:/usr/local/spice/log/SpiceNotificationService.log}
    pattern:
       console: '%clr(%d{yyyy-MM-dd HH:mm:ss}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}'
       file: '%clr(%d{yyyy-MM-dd HH:mm:ss}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}'
    level:
       org.springframework: WARN
       org.hibernate: WARN
+         
+springdoc:
+  packagesToScan: com.mdtlabs.coreplatform.notificationservice
+  
+scheduler:
+  cron: 
+    email: '*/59 * * * * ?'
+    sms: '*/30 * * * * ?'
 
 app:
    url: http://localhost
@@ -47,11 +57,26 @@ app:
    mail-from: ${MAIL_FROM:MDTLabs <no-reply@mdtlabs.com>}
    mail-host: ${MAIL_HOST:smtp.gmail.com}
    mail-port: ${MAIL_PORT:587}
-   mail-user: ${MAIL_USER:tamilarasisk13@gmail.com}
-   mail-password: ${MAIL_PASSWORD:qigsftjutybewehj}
+   mail-user: ${MAIL_USER:test@test.com}
+   mail-password: ${MAIL_PASSWORD:yreyetyert}
    mail-send: ${MAIL_SEND:true}
    file-path: ${FILE_DIR_PATH}
    user-role: ${USER_ROLE:TELE_USER}
    admin-role: ${ADMIN_ROLE:TELE_ADMIN}
    public-key: public_key.der
    private-key: private_key.der
+   email-retry-attempts: 3
+   sms-retry-attempts: 3
+   twilio-account-sid: ${TWILIO_ACCOUNT_SID:tyretyey436435}
+   twilio-auth-token: ${TWILIO_AUTH_TOKEN:gfhfdhdfg64564}
+   twilio-from-phoneno: ${TWILIO_FROM_PHONENO:+3535354}
+   enable-sms-notification: ${ENABLE_SMS_NOTIFICATION:false}
+   
+spicelog: 
+   fileName: './log/SpiceApplicationLog.log'
+   fileNamePattern: './log/SpiceApplicationLog.%d{yyyy-MM-dd}.%i.log.gz'
+   consolePattern: '%white(%d{ISO8601}) %highlight(%-5level) [%yellow(%t)] :  %msg%n%throwable'
+   filePattern: '%-4relative [%thread] %-5level %logger{35} - %msg%n'
+   maxHistory: 2
+   totalSizeCap: 3GB
+   maxFileSize: 10MB

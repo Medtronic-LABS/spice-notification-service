@@ -1,0 +1,19 @@
+package com.mdtlabs.coreplatform.notificationservice.service;
+
+import java.util.Map;
+
+import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
+
+/**
+ * <p>
+ * This an interface class for SMS template service you can implemented this class in any
+ * class.
+ * </p>
+ *
+ * @author Jeyaharini T A
+ */
+public interface SmsTemplateService {
+
+	SMSTemplate getSmsTemplateValues(String templateType);
+
+}

@@ -1,0 +1,36 @@
+package com.mdtlabs.coreplatform.notificationservice;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.scheduling.annotation.EnableScheduling;
+
+import com.mdtlabs.coreplatform.common.Constants;
+
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.info.Info;
+
+/**
+ * <p>
+ * Notification based operation performed in this service.
+ * </p>
+ *
+ * @author Vigneshkumar created on Jun 30, 2022.
+ */
+@SpringBootApplication
+@ComponentScan(value = Constants.PACKAGE_CORE_PLATFORM)
+@EnableEurekaClient
+@EnableScheduling
+@OpenAPIDefinition(info = @Info(title = "Admin API", version = Constants.VERSION, description = Constants.DOCUMENTATION_USER_API))
+public class NotificationServiceMain {
+
+	/**
+	 * This is the main method where the execution starts.
+	 *
+	 * @param args - argument array to be passed
+	 */
+	public static void main(String[] args) {
+		SpringApplication.run(NotificationServiceMain.class, args);
+	}
+}
