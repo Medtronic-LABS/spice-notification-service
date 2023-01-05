@@ -28,6 +28,9 @@ spring:
      scheduling:
        email: false
        sms: false
+   redis:
+      host: 192.168.20.188 #change to your system ip
+      port: 6379
        
 eureka:
    client:
