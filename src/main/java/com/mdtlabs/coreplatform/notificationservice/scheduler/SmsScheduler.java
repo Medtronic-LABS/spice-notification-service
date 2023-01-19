@@ -40,9 +40,6 @@ public class SmsScheduler {
 	@Value("${app.twilio-from-phoneno}")
 	private String TWILIO_FROM_PHONENO;
 
-	@Value("${app.cron-time-pattern}")
-	private String CRON_TIME_PATTERN;
-
 	@Value("${app.enable-sms-notification}")
 	private String ENABLE_SMS_NOTIFICATION;
 

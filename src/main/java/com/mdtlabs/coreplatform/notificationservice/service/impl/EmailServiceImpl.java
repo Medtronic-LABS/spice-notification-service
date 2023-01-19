@@ -144,7 +144,7 @@ public class EmailServiceImpl implements EmailService {
 			Notification notification = new Notification(email.getSubject(), email.getBody(),
 				email.getToMails());
 			notification.setStatus(Constants.ERROR.equalsIgnoreCase(sendStatus) 
-				? Constants.NOTIFICAION_STATUS_FAILED : Constants.NOTIFICAION_STATUS_PROCESSED);
+				? Constants.NOTIFICATION_STATUS_FAILED : Constants.NOTIFICATION_STATUS_PROCESSED);
 			String emailIp = getNotificationInfo() + "/notification-service/notification";
 			HttpHeaders header = new HttpHeaders();
 			HttpEntity<Notification> notificationEntity = new HttpEntity<>(notification, header);

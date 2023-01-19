@@ -76,7 +76,7 @@ public class NotificationServiceImpl implements NotificationService {
 			Notification notification = new Notification(email.getSubject(),
 				email.getBody(), email.getToMails());
 			notification.setStatus(Constants.ERROR.equalsIgnoreCase(sendStatus) 
-				? Constants.NOTIFICAION_STATUS_FAILED : Constants.NOTIFICAION_STATUS_PROCESSED);
+				? Constants.NOTIFICATION_STATUS_FAILED : Constants.NOTIFICATION_STATUS_PROCESSED);
 			if (null != saveNotification(notification)) {
 				return Constants.SUCCESS;
 			} else {
