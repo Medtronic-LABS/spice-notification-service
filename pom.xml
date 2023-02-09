@@ -23,9 +23,16 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<java.version>17</java.version>
+		<javax-mail.version>1.5.0-b01</javax-mail.version>
 		<springfox-version>3.0.0</springfox-version>
 		<postgres-version>42.4.0</postgres-version>
 		<spring-cloud.version>2021.0.3</spring-cloud.version>
+		<springdoc-webmvc-core.version>1.5.13</springdoc-webmvc-core.version>
+		<spring-messaging.version>5.3.24</spring-messaging.version>
+		<spring-websocket>5.3.24</spring-websocket>
+		<spring-boot-starter-thymeleaf.version>2.3.3.RELEASE</spring-boot-starter-thymeleaf.version>
+		<twilio.version>7.1.0</twilio.version>
+
 	</properties>
 
 	<dependencies>
@@ -33,7 +40,7 @@
 		<dependency>
 			<groupId>javax.mail</groupId>
 			<artifactId>mail</artifactId>
-			<version>1.5.0-b01</version>
+			<version>${javax-mail.version}</version>
 		</dependency>
 
 		<dependency>
@@ -45,7 +52,7 @@
 		<dependency>
 			<groupId>org.springdoc</groupId>
 			<artifactId>springdoc-openapi-webmvc-core</artifactId>
-			<version>1.5.13</version>
+			<version>${springdoc-webmvc-core.version}</version>
 		</dependency>
 
 
@@ -58,7 +65,7 @@
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-messaging</artifactId>
-			<version>5.3.24</version>
+			<version>${spring-messaging.version}</version>
 		</dependency>
 
 		<!-- https://mvnrepository.com/artifact/org.springframework/spring-websocket -->
@@ -66,20 +73,20 @@
 		<dependency>
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-websocket</artifactId>
-			<version>5.3.24</version>
+			<version>${spring-websocket}</version>
 		</dependency>
 
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-thymeleaf</artifactId>
-			<version>2.3.3.RELEASE</version>
+			<version>${spring-boot-starter-thymeleaf.version}</version>
 		</dependency>
 
 		<dependency>
 			<groupId>com.twilio.sdk</groupId>
 			<artifactId>twilio</artifactId>
-			<version>7.1.0</version>
+			<version>${twilio.version}</version>
 		</dependency>
 
 	</dependencies>
@@ -116,26 +123,26 @@
 				</executions>
 			</plugin>
 			<plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-checkstyle-plugin</artifactId>
-            <version>3.2.0</version>
-            <executions>
-                <execution>
-                    <id>validate</id>
-                    <phase>validate</phase>
-                    <configuration>
-                        <configLocation>src/main/resources/checkstyle.xml</configLocation>
-                        <encoding>UTF-8</encoding>
-                        <consoleOutput>true</consoleOutput>
-                        <failsOnError>true</failsOnError>
-                        <linkXRef>false</linkXRef>
-                    </configuration>
-                    <goals>
-                        <goal>check</goal>
-                    </goals>
-                </execution>
-            </executions>
-        </plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-checkstyle-plugin</artifactId>
+				<version>3.2.0</version>
+				<executions>
+					<execution>
+						<id>validate</id>
+						<phase>validate</phase>
+						<configuration>
+							<configLocation>src/main/resources/checkstyle.xml</configLocation>
+							<encoding>UTF-8</encoding>
+							<consoleOutput>true</consoleOutput>
+							<failsOnError>true</failsOnError>
+							<linkXRef>false</linkXRef>
+						</configuration>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
 		<!--<resources> <resource> <directory>src/main/java</directory> <excludes> 
 			<exclude>*.email</exclude> </excludes> <filtering>false</filtering> </resource> 
