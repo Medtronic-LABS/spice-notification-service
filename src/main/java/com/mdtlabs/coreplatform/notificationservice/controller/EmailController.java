@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.notificationservice.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -56,9 +57,8 @@ public class EmailController {
 	 * @return Email Template Entity
 	 */
 	@GetMapping(value = "/email-type/{type}")
-	public SuccessResponse<EmailTemplate> getEmailTemplate(@PathVariable(value = Constants.TYPE) String type) {
-		return new SuccessResponse<>(SuccessCode.GET_EMAIL_TEMPLATE_BY_TYPE,
-				emailService.getEmailTemplate(type), HttpStatus.OK);
+	public ResponseEntity<EmailTemplate> getEmailTemplate(@PathVariable(Constants.TYPE) String type) {		
+		return ResponseEntity.ok().body(emailService.getEmailTemplate(type));
 	}
 
 	/**
@@ -70,9 +70,8 @@ public class EmailController {
 	 * @return Email Template Entity
 	 */
 	@PostMapping(value = "/create")
-	public SuccessResponse<OutBoundEmail> createOutBoundEmail(@RequestBody OutBoundEmail email) {
+	public ResponseEntity<Boolean> createOutBoundEmail(@RequestBody OutBoundEmail email) {
 		OutBoundEmail outBoundEmail = emailService.createOutBoundEmail(email);
-		return new SuccessResponse<>(SuccessCode.GET_EMAIL_TEMPLATE_BY_TYPE,
-				null != outBoundEmail, HttpStatus.OK);
+		return ResponseEntity.ok().body(null != outBoundEmail);
 	}
 }
