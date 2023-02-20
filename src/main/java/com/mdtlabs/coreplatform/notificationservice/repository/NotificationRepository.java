@@ -32,7 +32,7 @@ public interface NotificationRepository
 	public static final String GET_ALL_NOTIFICATION = "select notification from Notification as notification";
 	public static final String UPDATE_NOTIFICATION_STATUS_BY_ID = "update Notification as notification"
 		+ " set notification.status = 'Canceled' where notification.id =:notificationId";
-	public static final String GET_NOTIFICATION_BY_ID = "select notification from Notification as notification"
+	public static final String GET_NOTIFICATION_BY_ID = GET_ALL_NOTIFICATION
 		+ " where notification.id =:notificationId ";
 	public static final String UPDATE_IS_READ_NOTIFICATION_VALUE = "update Notification as notification "
 		+ "set notification.is_read = :status where notification.id =:notificationId";

@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.notificationservice.controller;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.model.dto.spice.NotificationDTO;
 import com.mdtlabs.coreplatform.common.model.entity.Notification;
 import com.mdtlabs.coreplatform.notificationservice.message.SuccessCode;
 import com.mdtlabs.coreplatform.notificationservice.message.SuccessResponse;
@@ -31,6 +33,8 @@ public class NotificationController {
 
 	@Autowired
 	private NotificationService notificatonService;
+	
+	private ModelMapper modelMapper = new ModelMapper();
 
 	/**
 	 * <p>
@@ -41,10 +45,11 @@ public class NotificationController {
 	 * @return Notification Entity
 	 */
 	@PostMapping
-	public SuccessResponse<Notification> saveNotification(@RequestBody Notification notification) {
-		return new SuccessResponse<>(SuccessCode.NOTIFICATION_SAVE,
-				notificatonService.saveNotification(notification), HttpStatus.OK);
-	}
+    public SuccessResponse<Notification> saveNotification(@RequestBody NotificationDTO notificationDto) {
+        return new SuccessResponse<>(SuccessCode.NOTIFICATION_SAVE,
+                notificatonService.saveNotification(modelMapper.map(notificationDto, Notification.class)),
+                HttpStatus.OK);
+    }
 
 	/**
 	 * <p>
@@ -68,10 +73,11 @@ public class NotificationController {
 	 * @return Notification Entity
 	 */
 	@PutMapping
-	public SuccessResponse<Notification> updateNotification(@RequestBody Notification notification) {
-		return new SuccessResponse<>(SuccessCode.NOTIFICATION_UPDATE,
-				notificatonService.updateNotification(notification), HttpStatus.OK);
-	}
+    public SuccessResponse<Notification> updateNotification(@RequestBody NotificationDTO notificationDto) {
+        return new SuccessResponse<>(SuccessCode.NOTIFICATION_UPDATE,
+                notificatonService.updateNotification(modelMapper.map(notificationDto, Notification.class)),
+                HttpStatus.OK);
+    }
 
 	/**
 	 * <p>

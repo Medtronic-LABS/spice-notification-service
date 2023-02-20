@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.notificationservice.controller;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.common.model.dto.spice.OutBoundEmailDTO;
 import com.mdtlabs.coreplatform.common.model.entity.EmailTemplate;
 import com.mdtlabs.coreplatform.common.model.entity.OutBoundEmail;
 import com.mdtlabs.coreplatform.notificationservice.message.SuccessCode;
@@ -33,6 +35,8 @@ public class EmailController {
 
 	@Autowired
 	private EmailService emailService;
+	
+	private ModelMapper modelMapper = new ModelMapper();
 
 	/**
 	 * <p>
@@ -40,7 +44,7 @@ public class EmailController {
 	 * </p>
 	 *
 	 * @param emailDto - email dto
-	 * @return void
+	 * @return Boolean - success response
 	 */
 	@PostMapping(value = "/send-email")
 	public SuccessResponse<Boolean> sendEmailNotification(@RequestBody EmailDTO emailDto) {
@@ -70,8 +74,8 @@ public class EmailController {
 	 * @return Email Template Entity
 	 */
 	@PostMapping(value = "/create")
-	public ResponseEntity<Boolean> createOutBoundEmail(@RequestBody OutBoundEmail email) {
-		OutBoundEmail outBoundEmail = emailService.createOutBoundEmail(email);
-		return ResponseEntity.ok().body(null != outBoundEmail);
-	}
+    public ResponseEntity<Boolean> createOutBoundEmail(@RequestBody OutBoundEmailDTO emailDto) {
+        OutBoundEmail outBoundEmail = emailService.createOutBoundEmail(modelMapper.map(emailDto, OutBoundEmail.class));
+        return ResponseEntity.ok().body(null != outBoundEmail);
+    }
 }

@@ -3,6 +3,7 @@ package com.mdtlabs.coreplatform.notificationservice.service.impl;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Properties;
 
 
@@ -98,6 +99,7 @@ public class EmailServiceImpl implements EmailService {
 				properties.put(Constants.MAIL_SMTP_SSL_PROTOCALS, Constants.SMTP_SSL_PROTOCAL);
 
 				Authenticator auth = new Authenticator() {
+					@Override
 					protected PasswordAuthentication getPasswordAuthentication() {
 						return new PasswordAuthentication(mailUser, mailPassword);
 					}
@@ -121,9 +123,6 @@ public class EmailServiceImpl implements EmailService {
 				mimeMessage.setRecipients(Message.RecipientType.BCC, InternetAddress
 					.parse(StringUtils.isNotBlank(emailDto.getBcc()) 
 					? emailDto.getBcc() : Constants.EMPTY, false));
-				if (emailDto.isHaveAttachment()) {
-				//addAttachments(emailDto.getFileNames(), mimeMessage);
-				}
 				Transport.send(mimeMessage);
 			}
 			return true;
@@ -151,12 +150,8 @@ public class EmailServiceImpl implements EmailService {
 			header.setContentType(MediaType.APPLICATION_JSON);
 			ResponseEntity<Map> notificationResponse = restService.exchange(emailIp, HttpMethod.POST,
 				notificationEntity, Map.class);
-			if (null != notificationResponse.getBody().get(Constants.ENTITY)) {
-				return Constants.SUCCESS;
-			} else {
-				Logger.logInfo(Constants.SAVING_EMAIL_NOTIFICATION_ERROR);
-				return Constants.ERROR;
-			}
+			return (Objects.nonNull(notificationResponse.getBody())
+                    && null != notificationResponse.getBody().get(Constants.ENTITY)) ? Constants.SUCCESS : Constants.ERROR;
 		} catch (Exception error) {
 			Logger.logError(error);
 			return Constants.ERROR;

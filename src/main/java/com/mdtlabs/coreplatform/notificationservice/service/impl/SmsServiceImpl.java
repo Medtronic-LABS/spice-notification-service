@@ -39,7 +39,6 @@ public class SmsServiceImpl implements SmsService {
 		List<OutBoundSMS> outBoundSmsList = new ArrayList<>();
 
 		for (SmsDTO smsDto : smsDtoList) {
-			//modelMapper.getConfiguration().setPropertyCondition(Conditions.isNotNull());
 			OutBoundSMS outBoundSms = new OutBoundSMS();
 			if (!Objects.isNull(smsDto.getBody())) {
 				outBoundSms.setBody(smsDto.getBody());
@@ -56,7 +55,6 @@ public class SmsServiceImpl implements SmsService {
 			if (!Objects.isNull(smsDto.getTenantId())) {
 				outBoundSms.setTenantId(smsDto.getTenantId());
 			}
-			//modelMapper.map(smsDTO, outBoundSMS);
 			outBoundSmsList.add(outBoundSms);
 		}
 
