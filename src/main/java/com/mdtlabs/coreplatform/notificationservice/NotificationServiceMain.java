@@ -3,6 +3,7 @@ package com.mdtlabs.coreplatform.notificationservice;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
@@ -23,6 +24,7 @@ import io.swagger.v3.oas.annotations.servers.Server;
 @ComponentScan(value = Constants.PACKAGE_CORE_PLATFORM)
 @EnableEurekaClient
 @EnableScheduling
+@EnableFeignClients
 @OpenAPIDefinition(servers = {@Server(url = "${app.swagger-server-url}")}, 
     info = @Info(title = "Admin API", version = Constants.VERSION, description = Constants.DOCUMENTATION_USER_API))
 public class NotificationServiceMain {
