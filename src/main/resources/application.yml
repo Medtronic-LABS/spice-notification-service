@@ -20,8 +20,8 @@ spring:
          max-request-size: 15MB
    enable:
      scheduling:
-       email: false
-       sms: false
+       email: ${MAIL_SEND}
+       sms: ${ENABLE_SMS_NOTIFICATION}
    redis:
       host: ${REDIS_HOST}
       port: ${REDIS_PORT}
@@ -49,10 +49,8 @@ app:
    mail-port: ${MAIL_PORT:587}
    mail-user: ${MAIL_USER}
    mail-password: ${MAIL_PASSWORD}
-   mail-send: ${MAIL_SEND:true}
+   mail-send: ${MAIL_SEND}
    file-path: ${FILE_DIR_PATH}
-   user-role: ${USER_ROLE:TELE_USER}
-   admin-role: ${ADMIN_ROLE:TELE_ADMIN}
    public-key: public_key.der
    private-key: private_key.der
    email-retry-attempts: 3
@@ -60,7 +58,7 @@ app:
    twilio-account-sid: ${TWILIO_ACCOUNT_SID:tyretyey436435}
    twilio-auth-token: ${TWILIO_AUTH_TOKEN:gfhfdhdfg64564}
    twilio-from-phoneno: ${TWILIO_FROM_PHONENO:+3535354}
-   enable-sms-notification: ${ENABLE_SMS_NOTIFICATION:false}
+   enable-sms-notification: ${ENABLE_SMS_NOTIFICATION}
    
 spicelog: 
    fileName: './log/SpiceApplicationLog.log'
