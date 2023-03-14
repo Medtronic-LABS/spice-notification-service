@@ -78,4 +78,10 @@ public class EmailController {
         OutBoundEmail outBoundEmail = emailService.createOutBoundEmail(modelMapper.map(emailDto, OutBoundEmail.class));
         return ResponseEntity.ok().body(null != outBoundEmail);
     }
+
+	@GetMapping("/health-check")
+	public SuccessResponse<Boolean> healthCheck() {
+		return new SuccessResponse(SuccessCode.HEALTH_CHEACK, 
+				Boolean.TRUE, HttpStatus.OK);
+	}
 }
