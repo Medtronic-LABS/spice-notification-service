@@ -58,7 +58,7 @@ app:
    twilio-account-sid: ${TWILIO_ACCOUNT_SID:tyretyey436435}
    twilio-auth-token: ${TWILIO_AUTH_TOKEN:gfhfdhdfg64564}
    twilio-from-phoneno: ${TWILIO_FROM_PHONENO:+3535354}
-   enable-sms-notification: ${ENABLE_SMS_NOTIFICATION}
+   enable-sms-notification-twilio: ${ENABLE_SMS_NOTIFICATION_TWILIO}
    enable-sms-notification-sns: ${ENABLE_SMS_NOTIFICATION_SNS}
    aws-access-key: ${AWS_ACCESS_KEY}
    aws-secret-key: ${AWS_SECRET_KEY}

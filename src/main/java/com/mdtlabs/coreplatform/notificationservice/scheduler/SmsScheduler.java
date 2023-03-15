@@ -44,8 +44,8 @@ public class SmsScheduler {
 	@Value("${app.twilio-from-phoneno}")
 	private String TWILIO_FROM_PHONENO;
 
-	@Value("${app.enable-sms-notification}")
-	private String ENABLE_SMS_NOTIFICATION;
+	@Value("${app.enable-sms-notification-twilio}")
+	private String ENABLE_SMS_NOTIFICATION_TWILIO;
 	
 	@Value("${app.enable-sms-notification-sns}")
     private String ENABLE_SMS_NOTIFICATION_SNS;
@@ -65,7 +65,7 @@ public class SmsScheduler {
 	 */
 	@Scheduled(cron = "${scheduler.cron.sms}")
 	public void scheduleTaskUsingCronExpression() {
-		if (Boolean.parseBoolean(ENABLE_SMS_NOTIFICATION)) {
+		if (Boolean.parseBoolean(ENABLE_SMS_NOTIFICATION_TWILIO)) {
 			List<OutBoundSMS> smsList = smsService.getOutBoundSms();
 			List<OutBoundSMS> smsListToUpdate = new ArrayList<>();
 			if (!smsList.isEmpty()) {
