@@ -10,8 +10,12 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
-
+import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import com.amazonaws.auth.BasicAWSCredentials;
+import com.amazonaws.services.sns.AmazonSNS;
+import com.amazonaws.services.sns.AmazonSNSClientBuilder;
+import com.amazonaws.services.sns.model.PublishRequest;
+import com.amazonaws.services.sns.model.PublishResult;
 import com.mdtlabs.coreplatform.common.model.entity.OutBoundSMS;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsService;
 import com.twilio.Twilio;
@@ -42,6 +46,19 @@ public class SmsScheduler {
 
 	@Value("${app.enable-sms-notification}")
 	private String ENABLE_SMS_NOTIFICATION;
+	
+	@Value("${app.enable-sms-notification-sns}")
+    private String ENABLE_SMS_NOTIFICATION_SNS;
+	
+	@Value("${app.aws-access-key}")
+	private String AWS_ACCESS_KEY;
+	
+	@Value("${app.aws-secret-key}")
+    private String AWS_SECRET_KEY;
+	
+	@Value("${app.aws-region}")
+    private String SERVER_REGION;
+	
 
 	/**
 	 * Schedules unprocessed sms based on cron expression.
@@ -69,4 +86,32 @@ public class SmsScheduler {
 		}
 
 	}
+	
+	@Scheduled(cron = "${scheduler.cron.sms}")
+    public void sendSMS() {
+        if (Boolean.parseBoolean(ENABLE_SMS_NOTIFICATION_SNS)) {
+            List<OutBoundSMS> smsList = smsService.getOutBoundSms();
+            List<OutBoundSMS> smsListToUpdate = new ArrayList<>();
+            if (!smsList.isEmpty()) {
+                for (OutBoundSMS outBoundSms : smsList) {
+                    BasicAWSCredentials awsCredentials = new BasicAWSCredentials(AWS_ACCESS_KEY, AWS_SECRET_KEY);
+                    AmazonSNS snsClient = AmazonSNSClientBuilder.standard().withRegion(SERVER_REGION)
+                            .withCredentials(new AWSStaticCredentialsProvider(awsCredentials)).build();
+                    PublishRequest request = new PublishRequest();
+                    request.withMessage(outBoundSms.getBody()).withPhoneNumber(outBoundSms.getPhoneNumber());
+                    PublishResult publishResult = snsClient.publish(request);
+                    if (!Objects.isNull(publishResult.getMessageId())) {
+                        outBoundSms.setProcessed(true);
+                    } else {
+                        outBoundSms.setRetryAttempts(outBoundSms.getRetryAttempts() + 1);
+                    }
+                    smsListToUpdate.add(outBoundSms);
+                }
+                smsService.updateOutBoundSms(smsListToUpdate);
+
+            }
+        }
+
+    }
+	 
 }
