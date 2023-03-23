@@ -133,8 +133,8 @@ public class EmailServiceImpl implements EmailService {
 	}
 
 	@Override
-	public EmailTemplate getEmailTemplate(String type) {
-		return emailTemplateRepository.getTemplate(type);
+	public EmailTemplate getEmailTemplate(String type, String appType) {
+		return emailTemplateRepository.getTemplate(type, appType);
 	}
 
 	@Override

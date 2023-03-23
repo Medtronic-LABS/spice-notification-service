@@ -58,11 +58,13 @@ public class EmailController {
 	 * </p>
 	 *
 	 * @param type - email template type
+	 * @param appType - application type.
 	 * @return Email Template Entity
 	 */
-	@GetMapping(value = "/email-type/{type}")
-	public ResponseEntity<EmailTemplate> getEmailTemplate(@PathVariable(Constants.TYPE) String type) {	
-		return ResponseEntity.ok().body(emailService.getEmailTemplate(type));
+	@GetMapping(value = "/email-type/{type}/{appType}")
+	public ResponseEntity<EmailTemplate> getEmailTemplate(@PathVariable(Constants.TYPE) String type,
+			@PathVariable(Constants.APP_TYPE) String appType) {
+		return ResponseEntity.ok().body(emailService.getEmailTemplate(type, appType));
 	}
 
 	/**

@@ -36,9 +36,10 @@ public interface EmailService {
 	 * This method is used to get email template.
 	 *
 	 * @param type - template param
+	 * @param appType - application type
 	 * @return EmailTemplate - template entity
 	 */
-	EmailTemplate getEmailTemplate(String type);
+	EmailTemplate getEmailTemplate(String type, String appType);
 
 	/**
 	 * <p>
