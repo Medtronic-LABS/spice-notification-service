@@ -14,6 +14,7 @@ import com.mdtlabs.coreplatform.common.Constants;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.servers.Server;
+import net.javacrumbs.shedlock.spring.annotation.EnableSchedulerLock;
 
 /**
  * <p>
@@ -30,6 +31,7 @@ import io.swagger.v3.oas.annotations.servers.Server;
 @EnableFeignClients
 @OpenAPIDefinition(servers = {@Server(url = "${app.swagger-server-url}")}, 
     info = @Info(title = "Admin API", version = Constants.VERSION, description = Constants.DOCUMENTATION_USER_API))
+@EnableSchedulerLock(defaultLockAtMostFor = "${app.shedlock.sms.start}")
 public class NotificationServiceMain {
 
 	/**

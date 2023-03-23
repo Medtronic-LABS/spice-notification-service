@@ -63,6 +63,13 @@ app:
    aws-access-key: ${AWS_ACCESS_KEY}
    aws-secret-key: ${AWS_SECRET_KEY}
    aws-region: ${SERVER_REGION}
+   shedlock:
+      sms:
+         start: ${SHEDLOCK_SMS_START}
+         stop: ${SHEDLOCK_SMS_STOP}
+      email:
+         start: ${SHEDLOCK_EMAIL_START}
+         stop: ${SHEDLOCK_EMAIL_STOP}
    
 spicelog: 
    fileName: './log/SpiceApplicationLog.log'

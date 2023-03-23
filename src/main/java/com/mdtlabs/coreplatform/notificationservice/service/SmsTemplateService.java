@@ -1,6 +1,8 @@
 package com.mdtlabs.coreplatform.notificationservice.service;
 
 
+import java.util.List;
+
 import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
 
 /**
@@ -14,5 +16,15 @@ import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
 public interface SmsTemplateService {
 
 	SMSTemplate getSmsTemplateValues(String templateType);
+
+	/**
+     * <p>
+     * Gets list of SMS template by type.
+     * </p>
+     *
+     * @param list - list of type
+     * @return List - list of sms template
+     */
+    List<SMSTemplate> getSMSTemplates(List<String> list);
 
 }

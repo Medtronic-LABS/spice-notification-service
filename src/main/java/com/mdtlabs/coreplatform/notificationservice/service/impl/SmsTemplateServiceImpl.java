@@ -1,8 +1,11 @@
 package com.mdtlabs.coreplatform.notificationservice.service.impl;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.mdtlabs.coreplatform.common.Constants;
 import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
 import com.mdtlabs.coreplatform.notificationservice.repository.SmsTemplateRepository;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsTemplateService;
@@ -25,5 +28,10 @@ public class SmsTemplateServiceImpl implements SmsTemplateService {
 	public SMSTemplate getSmsTemplateValues(String templateType) {
 		return smsTemplateRepository.findByType(templateType);
 	}
+
+    @Override
+    public List<SMSTemplate> getSMSTemplates(List<String> list) {
+        return smsTemplateRepository.getSMSTemplates(Constants.TEMPLATE_LIST);
+    }
 
 }

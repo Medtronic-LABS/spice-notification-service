@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.mdtlabs.coreplatform.common.model.dto.SmsDTO;
+import com.mdtlabs.coreplatform.common.model.entity.OutBoundSMS;
 import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
 import com.mdtlabs.coreplatform.notificationservice.message.SuccessCode;
 import com.mdtlabs.coreplatform.notificationservice.message.SuccessResponse;
@@ -37,6 +38,9 @@ public class SmsController {
 
     @Autowired
     SmsTemplateService templateService;
+    
+    @Autowired
+    private SmsTemplateService smsTemplateService;
 
     @PostMapping("/save-outboundsms")
     public SuccessResponse<String> saveOutBoundSms(@RequestBody List<SmsDTO> smsDataList) {
@@ -48,6 +52,33 @@ public class SmsController {
     @GetMapping("/get-sms-template-values/{templateType}")
     public ResponseEntity<SMSTemplate> getSmsTemplateValues(@PathVariable("templateType") String templateType) {
         return ResponseEntity.ok().body(templateService.getSmsTemplateValues(templateType));
+    }
+    
+    /**
+     * <p>
+     * Gets list of SMS template by type.
+     * </p>
+     *
+     * @param list - list of type
+     * @return List - list of sms template
+     */
+    @GetMapping("/get-sms-template")
+    public List<SMSTemplate> getSMSTemplates(@RequestBody List<String> list) {
+        return smsTemplateService.getSMSTemplates(list);
+    }
+    
+    
+    /**
+     * <p>
+     * Saves out bound sms values in list.
+     * </p>
+     *
+     * @param outBoundSmsList - list of out bound sms
+     * @return List - list of out bound sms
+     */
+    @PostMapping("/save-outboundsms-values")
+    public List<OutBoundSMS> saveOutBoundSmsValues(@RequestBody List<OutBoundSMS> outBoundSmsList) {
+        return smsService.updateOutBoundSms(outBoundSmsList);
     }
 
 }

@@ -22,6 +22,8 @@ import com.twilio.Twilio;
 import com.twilio.rest.api.v2010.account.Message;
 import com.twilio.type.PhoneNumber;
 
+import net.javacrumbs.shedlock.core.SchedulerLock;
+
 /**
  * This class performs scheduling cron jobs for sms.
  * 
@@ -64,6 +66,8 @@ public class SmsScheduler {
 	 * Schedules unprocessed sms based on cron expression.
 	 */
 	@Scheduled(cron = "${scheduler.cron.sms}")
+	@SchedulerLock(name = "TaskScheduler_sms", 
+    lockAtLeastForString = "${app.shedlock.sms.start}", lockAtMostForString = "${app.shedlock.sms.stop}")
 	public void scheduleTaskUsingCronExpression() {
 		if (Boolean.parseBoolean(enableSMSNotificationTwilio)) {
 			List<OutBoundSMS> smsList = smsService.getOutBoundSms();
@@ -88,6 +92,8 @@ public class SmsScheduler {
 	}
 	
 	@Scheduled(cron = "${scheduler.cron.sms}")
+	@SchedulerLock(name = "TaskScheduler_sms", 
+    lockAtLeastForString = "${app.shedlock.sms.start}", lockAtMostForString = "${app.shedlock.sms.stop}")
     public void sendSMS() {
         if (Boolean.parseBoolean(enableSMSNotificationSNS)) {
             List<OutBoundSMS> smsList = smsService.getOutBoundSms();

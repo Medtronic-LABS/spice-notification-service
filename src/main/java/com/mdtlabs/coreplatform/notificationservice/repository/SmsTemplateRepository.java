@@ -1,6 +1,9 @@
 package com.mdtlabs.coreplatform.notificationservice.repository;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
@@ -19,6 +22,19 @@ import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
 @Repository
 public interface SmsTemplateRepository extends JpaRepository<SMSTemplate, Long> {
 
-	SMSTemplate findByType(String templateType);
+    public static final String GET_SMS_TEMPLATE = "FROM SMSTemplate as st WHERE st.type in :list";
+
+    /**
+     * <p>
+     * Gets list of SMS template.
+     * </p>
+     *
+     * @param list - list of values
+     * @return List - list of SMS template
+     */
+    @Query(value = GET_SMS_TEMPLATE)
+    public List<SMSTemplate> getSMSTemplates(List<String> list);
+    
+    SMSTemplate findByType(String templateType);
 
 }

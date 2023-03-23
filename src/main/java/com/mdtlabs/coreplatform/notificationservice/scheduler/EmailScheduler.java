@@ -14,6 +14,9 @@ import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
 import com.mdtlabs.coreplatform.common.model.entity.OutBoundEmail;
 import com.mdtlabs.coreplatform.notificationservice.service.EmailService;
 
+import net.javacrumbs.shedlock.core.SchedulerLock;
+
+
 /**
  * This class perform scheduling cron jobs for email.
  * 
@@ -34,6 +37,8 @@ public class EmailScheduler {
 	 * Schedules unprocessed mail based on cron expression.
 	 */
 	@Scheduled(cron = "${scheduler.cron.email}")
+	@SchedulerLock(name = "TaskScheduler_email", 
+    lockAtLeastForString = "${app.shedlock.email.start}", lockAtMostForString = "${app.shedlock.email.stop}")
 	public void scheduleTaskUsingCronExpression() {
 		if (Boolean.parseBoolean(enableEmailNotification)) {
 			List<OutBoundEmail> mails = emailService.getOutBoundEmails();
