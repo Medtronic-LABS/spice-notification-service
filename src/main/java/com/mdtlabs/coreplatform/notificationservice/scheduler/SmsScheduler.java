@@ -36,28 +36,28 @@ public class SmsScheduler {
 	private SmsService smsService;
 
 	@Value("${app.twilio-account-sid}")
-	private String TWILIO_ACCOUNT_SID;
+	private String twilioAccountSid;
 
 	@Value("${app.twilio-auth-token}")
-	private String TWILIO_AUTH_TOKEN;
+	private String twilioAuthToken;
 
 	@Value("${app.twilio-from-phoneno}")
-	private String TWILIO_FROM_PHONENO;
+	private String twilioFromPhoneno;
 
 	@Value("${app.enable-sms-notification-twilio}")
-	private String ENABLE_SMS_NOTIFICATION_TWILIO;
+	private String enableSMSNotificationTwilio;
 	
 	@Value("${app.enable-sms-notification-sns}")
-    private String ENABLE_SMS_NOTIFICATION_SNS;
+    private String enableSMSNotificationSNS;
 	
 	@Value("${app.aws-access-key}")
-	private String AWS_ACCESS_KEY;
+	private String awsAccessKey;
 	
 	@Value("${app.aws-secret-key}")
-    private String AWS_SECRET_KEY;
+    private String awsSecretKey;
 	
 	@Value("${app.aws-region}")
-    private String SERVER_REGION;
+    private String serverRegion;
 	
 
 	/**
@@ -65,14 +65,14 @@ public class SmsScheduler {
 	 */
 	@Scheduled(cron = "${scheduler.cron.sms}")
 	public void scheduleTaskUsingCronExpression() {
-		if (Boolean.parseBoolean(ENABLE_SMS_NOTIFICATION_TWILIO)) {
+		if (Boolean.parseBoolean(enableSMSNotificationTwilio)) {
 			List<OutBoundSMS> smsList = smsService.getOutBoundSms();
 			List<OutBoundSMS> smsListToUpdate = new ArrayList<>();
 			if (!smsList.isEmpty()) {
-				Twilio.init(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN);
+				Twilio.init(twilioAccountSid, twilioAuthToken);
 				for (OutBoundSMS outBoundSms : smsList) {
 					Message message = Message.creator(new PhoneNumber(outBoundSms.getPhoneNumber()),
-							new PhoneNumber(TWILIO_FROM_PHONENO), outBoundSms.getBody()).create();
+							new PhoneNumber(twilioFromPhoneno), outBoundSms.getBody()).create();
 					if (!Objects.isNull(message.getSid())) {
 						outBoundSms.setProcessed(true);
 					} else {
@@ -89,13 +89,13 @@ public class SmsScheduler {
 	
 	@Scheduled(cron = "${scheduler.cron.sms}")
     public void sendSMS() {
-        if (Boolean.parseBoolean(ENABLE_SMS_NOTIFICATION_SNS)) {
+        if (Boolean.parseBoolean(enableSMSNotificationSNS)) {
             List<OutBoundSMS> smsList = smsService.getOutBoundSms();
             List<OutBoundSMS> smsListToUpdate = new ArrayList<>();
             if (!smsList.isEmpty()) {
                 for (OutBoundSMS outBoundSms : smsList) {
-                    BasicAWSCredentials awsCredentials = new BasicAWSCredentials(AWS_ACCESS_KEY, AWS_SECRET_KEY);
-                    AmazonSNS snsClient = AmazonSNSClientBuilder.standard().withRegion(SERVER_REGION)
+                    BasicAWSCredentials awsCredentials = new BasicAWSCredentials(awsAccessKey, awsSecretKey);
+                    AmazonSNS snsClient = AmazonSNSClientBuilder.standard().withRegion(serverRegion)
                             .withCredentials(new AWSStaticCredentialsProvider(awsCredentials)).build();
                     PublishRequest request = new PublishRequest();
                     request.withMessage(outBoundSms.getBody()).withPhoneNumber(outBoundSms.getPhoneNumber());

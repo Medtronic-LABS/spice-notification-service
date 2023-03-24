@@ -1,6 +1,5 @@
 package com.mdtlabs.coreplatform.notificationservice.service;
 
-import java.util.Map;
 
 import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
 
