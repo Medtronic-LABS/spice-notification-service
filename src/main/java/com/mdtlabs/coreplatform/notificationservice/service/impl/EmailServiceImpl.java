@@ -149,9 +149,12 @@ public class EmailServiceImpl implements EmailService {
 			HttpEntity<Notification> notificationEntity = new HttpEntity<>(notification, header);
 			header.setContentType(MediaType.APPLICATION_JSON);
 			ResponseEntity<Map> notificationResponse = restService.exchange(emailIp, HttpMethod.POST,
-				notificationEntity, Map.class);
-			return (Objects.nonNull(notificationResponse.getBody())
-                    && null != notificationResponse.getBody().get(Constants.ENTITY)) ? Constants.SUCCESS : Constants.ERROR;
+					notificationEntity, Map.class);
+			Map status = notificationResponse.getBody();
+			if (Objects.nonNull(status) && !Objects.isNull(status.get(Constants.ENTITY))) {
+				 return Constants.SUCCESS;
+			}
+				return Constants.ERROR;
 		} catch (Exception error) {
 			Logger.logError(error);
 			return Constants.ERROR;
