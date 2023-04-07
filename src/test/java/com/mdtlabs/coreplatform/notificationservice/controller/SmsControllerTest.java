@@ -1,0 +1,75 @@
+package com.mdtlabs.coreplatform.notificationservice.controller;
+
+import java.util.List;
+
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.common.model.dto.SmsDTO;
+import com.mdtlabs.coreplatform.common.model.entity.OutBoundSMS;
+import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
+import com.mdtlabs.coreplatform.notificationservice.message.SuccessResponse;
+import com.mdtlabs.coreplatform.notificationservice.service.SmsService;
+import com.mdtlabs.coreplatform.notificationservice.service.SmsTemplateService;
+import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;
+
+/**
+ * <p>
+ * SMS Controller Test is used to test each method by providing
+ * fake value as input and verify the output value, which is
+ * expected.
+ * </p>
+ *
+ * @author JohnKennedy
+ */
+@ExtendWith(MockitoExtension.class)
+class SmsControllerTest {
+
+    @InjectMocks
+    private SmsController smsController;
+
+    @Mock
+    private SmsService smsService;
+
+    @Mock
+    private SmsTemplateService templateService;
+
+    @Test
+    void saveOutBoundSms() {
+        //given
+        List<SmsDTO> smsDataList = List.of(TestDataProvider.getSmsDTO());
+
+        //when
+        when(smsService.saveOutBoundSms(smsDataList)).thenReturn(Constants.BOOLEAN_TRUE);
+
+        //then
+        SuccessResponse<String> successResponse = smsController.saveOutBoundSms(smsDataList);
+        Assertions.assertEquals(HttpStatus.OK, successResponse.getStatusCode());
+        Assertions.assertNotNull(successResponse);
+    }
+
+    @Test
+    void getSmsTemplateValues() {
+        //given
+        SMSTemplate smsTemplate = TestDataProvider.getSmsTemplate();
+
+        //when
+        when(templateService.getSmsTemplateValues(Constants.TEMPLATE_TYPE_ENROLL_PATIENT)).thenReturn(smsTemplate);
+
+        //then
+        ResponseEntity<SMSTemplate> response = smsController.getSmsTemplateValues(Constants
+                .TEMPLATE_TYPE_ENROLL_PATIENT);
+        Assertions.assertEquals(HttpStatus.OK, response.getStatusCode());
+        Assertions.assertNotNull(response);
+    }
+
+}
