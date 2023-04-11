@@ -114,10 +114,10 @@ class EmailServiceTest {
         EmailTemplate emailTemplate = TestDataProvider.getEmailTemplate();
 
         //when
-        when(emailTemplateRepository.getTemplate(Constants.TYPE)).thenReturn(emailTemplate);
+        when(emailTemplateRepository.getTemplate(Constants.TYPE, Constants.APP_TYPE)).thenReturn(emailTemplate);
 
         //then
-        EmailTemplate template = emailService.getEmailTemplate(Constants.TYPE);
+        EmailTemplate template = emailService.getEmailTemplate(Constants.TYPE, Constants.APP_TYPE);
         assertNotNull(template);
         assertEquals(emailTemplate.getId(), template.getId());
         assertEquals(emailTemplate.getType(), template.getType());

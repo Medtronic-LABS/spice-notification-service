@@ -62,10 +62,10 @@ class EmailControllerTest {
         EmailTemplate emailTemplate = TestDataProvider.getEmailTemplate();
 
         //when
-        when(emailService.getEmailTemplate(Constants.APP_TYPE)).thenReturn(emailTemplate);
+        when(emailService.getEmailTemplate(Constants.APP_TYPE, Constants.TYPE)).thenReturn(emailTemplate);
 
         //then
-        ResponseEntity<EmailTemplate> response = emailController.getEmailTemplate(Constants.APP_TYPE);
+        ResponseEntity<EmailTemplate> response = emailController.getEmailTemplate(Constants.APP_TYPE, Constants.TYPE);
         Assertions.assertEquals(HttpStatus.OK, response.getStatusCode());
         Assertions.assertNotNull(response);
     }
