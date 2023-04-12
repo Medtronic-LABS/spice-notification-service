@@ -38,7 +38,7 @@ class EmailSchedulerTest {
     @ValueSource(booleans = {true, false})
     void scheduleTaskUsingCronExpression(boolean isSent) {
         //given
-        ReflectionTestUtils.setField(emailScheduler, "ENABLE_EMAIL_NOTIFICATION", "true");
+        ReflectionTestUtils.setField(emailScheduler, "enableEmailNotification", "true");
         List<OutBoundEmail> outBoundEmails = TestDataProvider.getOutBoundEmails();
         OutBoundEmail outBoundEmail = TestDataProvider.getOutBoundEmail();
         outBoundEmail.setProcessed(Boolean.TRUE);
@@ -66,7 +66,7 @@ class EmailSchedulerTest {
     @Test
     void scheduleTaskUsingCronExpressionEmptyMails() {
         //given
-        ReflectionTestUtils.setField(emailScheduler, "ENABLE_EMAIL_NOTIFICATION", "true");
+        ReflectionTestUtils.setField(emailScheduler, "enableEmailNotification", "true");
         List<OutBoundEmail> outBoundEmails = new ArrayList<>();
 
         //when
@@ -80,7 +80,7 @@ class EmailSchedulerTest {
     @Test
     void verifyScheduleTaskUsingCronExpression() {
         //given
-        ReflectionTestUtils.setField(emailScheduler, "ENABLE_EMAIL_NOTIFICATION", "false");
+        ReflectionTestUtils.setField(emailScheduler, "enableEmailNotification", "false");
 
         //then
         emailScheduler.scheduleTaskUsingCronExpression();

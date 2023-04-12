@@ -36,7 +36,7 @@ public class SmsSchedulerTest {
 
     @Test
     void sendEmailUsingSmtp() {
-        ReflectionTestUtils.setField(smsScheduler, "ENABLE_SMS_NOTIFICATION_TWILIO", "true");
+        ReflectionTestUtils.setField(smsScheduler, "enableSMSNotificationTwilio", "true");
         when(smsService.getOutBoundSms()).thenReturn(List.of());
         smsScheduler.scheduleTaskUsingCronExpression();
         verify(smsService, atLeastOnce()).getOutBoundSms();
@@ -44,7 +44,7 @@ public class SmsSchedulerTest {
 
     @Test
     void sendEmailUsingSmtpFalse() {
-        ReflectionTestUtils.setField(smsScheduler, "ENABLE_SMS_NOTIFICATION_TWILIO", "false");
+        ReflectionTestUtils.setField(smsScheduler, "enableSMSNotificationTwilio", "false");
         when(smsService.getOutBoundSms()).thenReturn(List.of());
         smsScheduler.scheduleTaskUsingCronExpression();
         verify(smsService, times(0)).getOutBoundSms();
@@ -52,7 +52,7 @@ public class SmsSchedulerTest {
 
     @Test
     void sendSmsTest() {
-        ReflectionTestUtils.setField(smsScheduler, "ENABLE_SMS_NOTIFICATION_SNS", "true");
+        ReflectionTestUtils.setField(smsScheduler, "enableSMSNotificationSNS", "true");
         when(smsService.getOutBoundSms()).thenReturn(List.of());
         smsScheduler.sendSMS();
         verify(smsService, times(1)).getOutBoundSms();
@@ -60,7 +60,7 @@ public class SmsSchedulerTest {
 
     @Test
     void sendSmsTestFalse() {
-        ReflectionTestUtils.setField(smsScheduler, "ENABLE_SMS_NOTIFICATION_TWILIO", "false");
+        ReflectionTestUtils.setField(smsScheduler, "enableSMSNotificationTwilio", "false");
         when(smsService.getOutBoundSms()).thenReturn(List.of());
         smsScheduler.sendSMS();
         verify(smsService, times(0)).getOutBoundSms();
