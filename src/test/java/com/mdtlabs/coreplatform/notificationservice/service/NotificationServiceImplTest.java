@@ -103,7 +103,6 @@ class NotificationServiceImplTest {
 
         //then
         int result = notificationService.deleteNotificationById(1L);
-        Assertions.assertNotNull(result);
         Assertions.assertEquals(1, result);
     }
 

@@ -2,6 +2,7 @@ package com.mdtlabs.coreplatform.notificationservice.util;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -234,5 +235,11 @@ public class TestDataProvider {
     public static SMSTemplate getSmsTemplate() {
         SMSTemplate smsTemplate = new SMSTemplate();
         return smsTemplate;
+    }
+
+    public static List<OutBoundSMS> getOutboundSmsList() {
+        List<OutBoundSMS> smsList = new ArrayList<>();
+        smsList.add(getOutBoundSMS());
+        return smsList;
     }
 }

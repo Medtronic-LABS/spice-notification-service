@@ -50,4 +50,19 @@ class SmsTemplateServiceImplTest {
         Assertions.assertEquals(1, result.getId());
     }
 
+    @Test
+    void getSMSTemplates() {
+        //given
+        SMSTemplate smsTemplate = TestDataProvider.getSmsTemplate();
+        smsTemplate.setId(1);
+        List<SMSTemplate> smsTemplates = List.of(smsTemplate);
+
+        //when
+        when(smsTemplateRepository.getSMSTemplates(Constants.TEMPLATE_LIST)).thenReturn(smsTemplates);
+
+        //then
+        List<SMSTemplate> result = smsTemplateService.getSMSTemplates(List.of(Constants.TEMPLATE_TYPE_ENROLL_PATIENT));
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(1, result.get(0).getId());
+    }
 }

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -84,5 +85,6 @@ class EmailSchedulerTest {
 
         //then
         emailScheduler.scheduleTaskUsingCronExpression();
+        verify(emailService, times(0)).getOutBoundEmails();
     }
 }

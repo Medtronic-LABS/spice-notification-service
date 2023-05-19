@@ -1,13 +1,25 @@
 package com.mdtlabs.coreplatform.notificationservice.service;
 
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
+
+import javax.mail.Authenticator;
+import javax.mail.PasswordAuthentication;
+import javax.mail.Session;
+import javax.mail.Transport;
+import javax.mail.internet.MimeMessage;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
@@ -17,9 +29,11 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.mockito.stubbing.Answer;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.http.HttpEntity;
@@ -36,13 +50,19 @@ import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
 import com.mdtlabs.coreplatform.common.model.entity.EmailTemplate;
 import com.mdtlabs.coreplatform.common.model.entity.Notification;
 import com.mdtlabs.coreplatform.common.model.entity.OutBoundEmail;
-import com.mdtlabs.coreplatform.notificationservice.common.TestCommonMethods;
 import com.mdtlabs.coreplatform.notificationservice.repository.EmailTemplateRepository;
 import com.mdtlabs.coreplatform.notificationservice.repository.OutBoundEmailRepository;
 import com.mdtlabs.coreplatform.notificationservice.service.impl.EmailServiceImpl;
 import com.mdtlabs.coreplatform.notificationservice.util.TestConstants;
 import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;
 
+/**
+ * <p>
+ * This is a test class for the EmailServiceImpl class, containing various test cases for its methods.
+ * </p>
+ *
+ * @author Divya S created on Jan 31, 2023
+ */
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 class EmailServiceTest {
@@ -66,45 +86,57 @@ class EmailServiceTest {
     @ValueSource(strings = {"value", ""})
     void sendEmailUsingSmtp(String value) {
         //given
-        EmailDTO emailDTO = TestDataProvider.getEmailDTO();
         ReflectionTestUtils.setField(emailService, "mailSend", "true");
         ReflectionTestUtils.setField(emailService, "mailUser", "user");
         ReflectionTestUtils.setField(emailService, "mailPassword", "password");
         ReflectionTestUtils.setField(emailService, "mailHost", "host");
         ReflectionTestUtils.setField(emailService, "mailPort", "port");
         ReflectionTestUtils.setField(emailService, "mailFrom", TestConstants.USER_NAME);
-        TestCommonMethods.init();
 
-        //when
-        TestCommonMethods.getStaticMock();
+        MockedStatic<Session> session = mockStatic(Session.class);
+        Session mockSession = mock(Session.class);
+        MockedStatic<Transport> transport = mockStatic(Transport.class);
+        Properties properties = getProperties();
+        EmailDTO emailDTO = TestDataProvider.getEmailDTO();
         emailDTO.setBcc(value);
         emailDTO.setCc(value);
         emailDTO.setTo(value);
+        Authenticator auth = getAuthenticator();
+
+        //when
+        session.when(() -> Session.getInstance(properties, auth)).thenReturn(mockSession);
+        transport.when(() -> Transport.send(any(MimeMessage.class))).thenAnswer((Answer<Void>) invocation -> null);
 
         //then
         boolean actualValue = emailService.sendEmailUsingStmp(emailDTO);
-        TestCommonMethods.cleanUp();
         assertTrue(actualValue);
+        session.close();
+        transport.close();
     }
 
     @Test
     void sendEmailUsingSmtpWithException() {
         //given
-        EmailDTO emailDTO = null;
         ReflectionTestUtils.setField(emailService, "mailSend", "true");
         ReflectionTestUtils.setField(emailService, "mailUser", "user");
         ReflectionTestUtils.setField(emailService, "mailPassword", "password");
         ReflectionTestUtils.setField(emailService, "mailHost", "host");
         ReflectionTestUtils.setField(emailService, "mailPort", "port");
         ReflectionTestUtils.setField(emailService, "mailFrom", TestConstants.USER_NAME);
-        TestCommonMethods.init();
+        Authenticator auth = getAuthenticator();
+        MockedStatic<Session> session = mockStatic(Session.class);
+        Session mockSession = mock(Session.class);
+        MockedStatic<Transport> transport = mockStatic(Transport.class);
+        Properties properties = getProperties();
 
         //when
-        TestCommonMethods.getStaticMock();
+        session.when(() -> Session.getInstance(properties, auth)).thenReturn(mockSession);
+        transport.when(() -> Transport.send(any(MimeMessage.class))).thenAnswer((Answer<Void>) invocation -> null);
 
         //then
-        boolean actualValue = emailService.sendEmailUsingStmp(emailDTO);
-        TestCommonMethods.cleanUp();
+        boolean actualValue = emailService.sendEmailUsingStmp(null);
+        session.close();
+        transport.close();
         assertFalse(actualValue);
     }
 
@@ -114,21 +146,22 @@ class EmailServiceTest {
         EmailTemplate emailTemplate = TestDataProvider.getEmailTemplate();
 
         //when
-        when(emailTemplateRepository.getTemplate(Constants.TYPE, Constants.APP_TYPE)).thenReturn(emailTemplate);
+        when(emailTemplateRepository.getTemplate(Constants.TYPE, Constants.SPICE)).thenReturn(emailTemplate);
 
         //then
-        EmailTemplate template = emailService.getEmailTemplate(Constants.TYPE, Constants.APP_TYPE);
+        EmailTemplate template = emailService.getEmailTemplate(Constants.TYPE, Constants.SPICE);
         assertNotNull(template);
         assertEquals(emailTemplate.getId(), template.getId());
         assertEquals(emailTemplate.getType(), template.getType());
     }
 
     @ParameterizedTest
-    @CsvSource({"ERROR,Notification status failed", "SUCCESS,Notification status processed"})
-    void createNotificationAndSendEmail(String status, String notificationStatus) {
+    @CsvSource({"ERROR, Notification status failed", "SUCCESS, Notification status processed"})
+    void createNotificationAndSendEmail(String status, String notificationStatus) throws URISyntaxException {
         //given
         EmailDTO emailDTO = TestDataProvider.getEmailDTO();
-        List<ServiceInstance> serviceInstances = TestDataProvider.getServiceInstances();
+        ServiceInstance serviceInstance = mock(ServiceInstance.class);
+        List<ServiceInstance> serviceInstances = mock(List.class);
         Notification notification = new Notification(emailDTO.getSubject(), emailDTO.getBody(),
                 emailDTO.getToMails());
         notification.setStatus(notificationStatus);
@@ -140,6 +173,9 @@ class EmailServiceTest {
 
         //when
         when(discoveryClient.getInstances(Constants.NOTIFICATION)).thenReturn(serviceInstances);
+        when(serviceInstances.isEmpty()).thenReturn(false);
+        when(serviceInstances.get(Constants.ZERO)).thenReturn(serviceInstance);
+        when(serviceInstance.getUri()).thenReturn(new URI(Constants.APP_URL_EMAIL));
         when(restService.exchange(emailIp, HttpMethod.POST, notificationEntity, Map.class))
                 .thenReturn(notificationResponse);
 
@@ -149,13 +185,11 @@ class EmailServiceTest {
         assertEquals(Constants.ERROR, actualResponse);
     }
 
-
     @ParameterizedTest
-    @CsvSource({"ERROR,Notification status failed", "SUCCESS,Notification status processed"})
+    @CsvSource({"ERROR, Notification status failed", "SUCCESS, Notification status processed"})
     void testCreateNotificationAndSendEmail(String status, String notificationStatus) {
         //given
         EmailDTO emailDTO = TestDataProvider.getEmailDTO();
-        List<ServiceInstance> serviceInstances = TestDataProvider.getServiceInstances();
         Notification notification = new Notification(emailDTO.getSubject(), emailDTO.getBody(),
                 emailDTO.getToMails());
         notification.setStatus(notificationStatus);
@@ -181,14 +215,9 @@ class EmailServiceTest {
         //given
         EmailDTO emailDTO = TestDataProvider.getEmailDTO();
         ReflectionTestUtils.setField(emailService, "mailSend", "false");
-        TestCommonMethods.init();
-
-        //when
-        TestCommonMethods.getStaticMock();
 
         //then
         boolean actualValue = emailService.sendEmailNotification(emailDTO);
-        TestCommonMethods.cleanUp();
         assertTrue(actualValue);
     }
 
@@ -241,11 +270,12 @@ class EmailServiceTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"ERROR,Notification status failed, true", "SUCCESS,Notification status processed, false"})
-    void createNotificationAndSendEmailSuccess(String status, String notificationStatus, boolean isMapValueExists) {
+    @CsvSource({"ERROR, Notification status failed, true", "SUCCESS, Notification status processed, false"})
+    void createNotificationAndSendEmailSuccess(String status, String notificationStatus, boolean isMapValueExists) throws URISyntaxException {
         //given
         EmailDTO emailDTO = TestDataProvider.getEmailDTO();
-        List<ServiceInstance> serviceInstances = TestDataProvider.getServiceInstances();
+        ServiceInstance serviceInstance = mock(ServiceInstance.class);
+        List<ServiceInstance> serviceInstances = mock(List.class);
         Notification notification = new Notification(emailDTO.getSubject(), emailDTO.getBody(),
                 emailDTO.getToMails());
         notification.setStatus(notificationStatus);
@@ -259,10 +289,33 @@ class EmailServiceTest {
         when(discoveryClient.getInstances(Constants.NOTIFICATION)).thenReturn(serviceInstances);
         when(restService.exchange(emailIp, HttpMethod.POST, notificationEntity, Map.class))
                 .thenReturn(notificationResponse);
+        when(serviceInstances.isEmpty()).thenReturn(false);
+        when(serviceInstances.get(Constants.ZERO)).thenReturn(serviceInstance);
+        when(serviceInstance.getUri()).thenReturn(new URI(Constants.APP_URL_EMAIL));
 
         //then
         String actualResponse = emailService.createNotificationAndSendEmail(emailDTO, status);
         assertNotNull(actualResponse);
         assertEquals(isMapValueExists ? Constants.SUCCESS : Constants.ERROR, actualResponse);
+    }
+
+
+    private Authenticator getAuthenticator() {
+        return new Authenticator() {
+            @Override
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication("user", "password");
+            }
+        };
+    }
+
+    private Properties getProperties() {
+        Properties properties = new Properties();
+        properties.put(Constants.MAIL_SMTP_AUTH, Constants.TRUE);
+        properties.put(Constants.MAIL_SMTP_STARTTLS_ENABLE, Constants.TRUE);
+        properties.put(Constants.MAIL_SMTP_HOST, "host");
+        properties.put(Constants.MAIL_SMTP_PORT, "port");
+        properties.put(Constants.MAIL_SMTP_SSL_PROTOCALS, Constants.SMTP_SSL_PROTOCAL);
+        return properties;
     }
 }

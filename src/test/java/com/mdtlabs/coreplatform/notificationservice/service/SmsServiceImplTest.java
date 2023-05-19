@@ -12,7 +12,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
-import org.modelmapper.ModelMapper;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import com.mdtlabs.coreplatform.common.Constants;
@@ -40,9 +39,6 @@ class SmsServiceImplTest {
 
     @Mock
     private OutBoundSmsRepository outBoundSmsRepository;
-
-    @Mock
-    private ModelMapper modelMapper;
 
     @Test
     void saveOutBoundSms() {
