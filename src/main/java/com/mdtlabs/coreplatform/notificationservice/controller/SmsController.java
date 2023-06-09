@@ -45,7 +45,7 @@ public class SmsController {
     @PostMapping("/save-outboundsms")
     public SuccessResponse<String> saveOutBoundSms(@RequestBody List<SmsDTO> smsDataList) {
         smsService.saveOutBoundSms(smsDataList);
-        return new SuccessResponse<String>(SuccessCode.NOTIFICATION_SAVE, HttpStatus.OK);
+        return new SuccessResponse<>(SuccessCode.NOTIFICATION_SAVE, HttpStatus.OK);
 
     }
 
