@@ -48,7 +48,7 @@ public class EmailController {
 	 */
 	@PostMapping(value = "/send-email")
 	public SuccessResponse<Boolean> sendEmailNotification(@RequestBody EmailDTO emailDto) {
-		return new SuccessResponse(SuccessCode.SEND_EMAIL_USING_SMTP, 
+		return new SuccessResponse<>(SuccessCode.SEND_EMAIL_USING_SMTP,
 				emailService.sendEmailNotification(emailDto), HttpStatus.OK);
 	}
 
@@ -83,7 +83,7 @@ public class EmailController {
 
 	@GetMapping("/health-check")
 	public SuccessResponse<Boolean> healthCheck() {
-		return new SuccessResponse(SuccessCode.HEALTH_CHEACK, 
+		return new SuccessResponse<>(SuccessCode.HEALTH_CHEACK,
 				Boolean.TRUE, HttpStatus.OK);
 	}
 }
