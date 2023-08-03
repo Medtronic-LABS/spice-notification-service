@@ -27,11 +27,6 @@ spring:
       port: ${REDIS_PORT}
 #      password: ${REDIS_PASSWORD}
        
-eureka:
-   client:
-      serviceUrl:
-         defaultZone: http://servicediscovery:8761/eureka/
-         
 springdoc:
   packagesToScan: com.mdtlabs.coreplatform.notificationservice
   
