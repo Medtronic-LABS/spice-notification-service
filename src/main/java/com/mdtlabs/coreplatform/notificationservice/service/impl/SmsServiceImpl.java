@@ -55,6 +55,9 @@ public class SmsServiceImpl implements SmsService {
 			if (!Objects.isNull(smsDto.getTenantId())) {
 				outBoundSms.setTenantId(smsDto.getTenantId());
 			}
+			if (!Objects.isNull(smsDto.getFormDataId())) {
+				outBoundSms.setFormDataId(smsDto.getFormDataId());
+			}
 			outBoundSmsList.add(outBoundSms);
 		}
 
