@@ -22,7 +22,7 @@ import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
 @Repository
 public interface SmsTemplateRepository extends JpaRepository<SMSTemplate, Long> {
 
-    public static final String GET_SMS_TEMPLATE = "FROM SMSTemplate as st WHERE st.type in :list";
+    public static final String GET_SMS_TEMPLATE = "FROM SMSTemplate as st WHERE st.type in (:list)";
 
     /**
      * <p>

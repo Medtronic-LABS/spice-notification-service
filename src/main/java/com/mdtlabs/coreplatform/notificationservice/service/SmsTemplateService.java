@@ -22,7 +22,6 @@ public interface SmsTemplateService {
      * Gets list of SMS template by type.
      * </p>
      *
-     * @param list - list of type
      * @return List - list of sms template
      */
     List<SMSTemplate> getSMSTemplates(List<String> list);

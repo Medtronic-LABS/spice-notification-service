@@ -62,7 +62,7 @@ public class SmsController {
      * @param list - list of type
      * @return List - list of sms template
      */
-    @GetMapping("/get-sms-template")
+    @PostMapping("/get-sms-template")
     public List<SMSTemplate> getSMSTemplates(@RequestBody List<String> list) {
         return smsTemplateService.getSMSTemplates(list);
     }
