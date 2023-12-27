@@ -86,4 +86,5 @@ public class EmailController {
 		return new SuccessResponse<>(SuccessCode.HEALTH_CHEACK,
 				Boolean.TRUE, HttpStatus.OK);
 	}
+	
 }
