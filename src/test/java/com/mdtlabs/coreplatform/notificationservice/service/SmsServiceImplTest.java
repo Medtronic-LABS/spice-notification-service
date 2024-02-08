@@ -14,9 +14,9 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.model.dto.SmsDTO;
-import com.mdtlabs.coreplatform.common.model.entity.OutBoundSMS;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.SmsDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 import com.mdtlabs.coreplatform.notificationservice.repository.OutBoundSmsRepository;
 import com.mdtlabs.coreplatform.notificationservice.service.impl.SmsServiceImpl;
 import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;
@@ -53,7 +53,7 @@ class SmsServiceImplTest {
         outBoundSms.setBody(smsDTO.getBody());
         outBoundSms.setPhoneNumber(smsDTO.getToPhoneNo());
         outBoundSms.setUserName(smsDTO.getUserName());
-        outBoundSms.setNotificationId(smsDTO.getNotificationId());
+//        outBoundSms.setNotificationId(smsDTO.getNotificationId());
         outBoundSms.setTenantId(smsDTO.getTenantId());
         List<OutBoundSMS> outBoundSMSList = List.of(outBoundSms);
         List<SmsDTO> smsDTOList = List.of(smsDTO);
@@ -90,7 +90,7 @@ class SmsServiceImplTest {
         outBoundSms.setBody("testBody");
         outBoundSms.setPhoneNumber("9090909090");
         outBoundSms.setUserName("testUserName");
-        outBoundSms.setNotificationId(1L);
+//        outBoundSms.setNotificationId(1L);
         outBoundSms.setTenantId(1L);
         List<OutBoundSMS> outBoundSMSList = List.of(outBoundSms);
 
@@ -111,7 +111,7 @@ class SmsServiceImplTest {
         outBoundSms.setBody("testBody");
         outBoundSms.setPhoneNumber("9090909090");
         outBoundSms.setUserName("testUserName");
-        outBoundSms.setNotificationId(1L);
+//        outBoundSms.setNotificationId(1L);
         outBoundSms.setTenantId(1L);
         List<OutBoundSMS> outBoundSMSList = List.of(outBoundSms);
 

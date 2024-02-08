@@ -7,10 +7,10 @@ import java.util.concurrent.Executors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.logger.Logger;
-import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
-import com.mdtlabs.coreplatform.common.model.entity.Notification;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Notification;
 import com.mdtlabs.coreplatform.notificationservice.repository.NotificationRepository;
 import com.mdtlabs.coreplatform.notificationservice.service.NotificationService;
 

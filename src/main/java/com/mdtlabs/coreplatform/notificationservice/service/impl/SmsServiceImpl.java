@@ -9,8 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.mdtlabs.coreplatform.common.model.dto.SmsDTO;
-import com.mdtlabs.coreplatform.common.model.entity.OutBoundSMS;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.SmsDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 import com.mdtlabs.coreplatform.notificationservice.repository.OutBoundSmsRepository;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsService;
 
@@ -49,9 +49,9 @@ public class SmsServiceImpl implements SmsService {
 			if (!Objects.isNull(smsDto.getUserName())) {
 				outBoundSms.setUserName(smsDto.getUserName());
 			}
-			if (!Objects.isNull(smsDto.getNotificationId())) {
-				outBoundSms.setNotificationId(smsDto.getNotificationId());
-			}
+//			if (!Objects.isNull(smsDto.getNotificationId())) {
+//				outBoundSms.setNotificationId(smsDto.getNotificationId());
+//			}
 			if (!Objects.isNull(smsDto.getTenantId())) {
 				outBoundSms.setTenantId(smsDto.getTenantId());
 			}

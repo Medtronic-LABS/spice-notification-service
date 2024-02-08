@@ -12,11 +12,11 @@ import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
-import com.mdtlabs.coreplatform.common.model.dto.spice.OutBoundEmailDTO;
-import com.mdtlabs.coreplatform.common.model.entity.EmailTemplate;
-import com.mdtlabs.coreplatform.common.model.entity.OutBoundEmail;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.OutBoundEmailDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.EmailTemplate;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundEmail;
 import com.mdtlabs.coreplatform.notificationservice.message.SuccessResponse;
 import com.mdtlabs.coreplatform.notificationservice.service.EmailService;
 import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;

@@ -2,8 +2,8 @@ package com.mdtlabs.coreplatform.notificationservice.service;
 
 import java.util.List;
 
-import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
-import com.mdtlabs.coreplatform.common.model.entity.Notification;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Notification;
 
 /**
  * <p>

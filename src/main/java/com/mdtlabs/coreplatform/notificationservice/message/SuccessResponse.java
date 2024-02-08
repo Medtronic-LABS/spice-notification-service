@@ -5,10 +5,10 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.MessageValidator;
-import com.mdtlabs.coreplatform.common.domain.Paged;
-import com.mdtlabs.coreplatform.common.response.SuccessMessage;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.MessageValidator;
+import com.mdtlabs.coreplatform.commonservice.common.domain.Paged;
+import com.mdtlabs.coreplatform.commonservice.common.SuccessMessage;
 
 /**
  * <p>

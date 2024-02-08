@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import com.mdtlabs.coreplatform.common.model.entity.OutBoundEmail;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundEmail;
 
 /**
  * <p>

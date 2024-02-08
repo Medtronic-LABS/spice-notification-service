@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplate;
 
 /**
  * <p>

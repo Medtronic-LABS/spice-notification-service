@@ -2,8 +2,8 @@ package com.mdtlabs.coreplatform.notificationservice.service;
 
 import java.util.List;
 
-import com.mdtlabs.coreplatform.common.model.dto.SmsDTO;
-import com.mdtlabs.coreplatform.common.model.entity.OutBoundSMS;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.SmsDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 
 /**
  * <p>

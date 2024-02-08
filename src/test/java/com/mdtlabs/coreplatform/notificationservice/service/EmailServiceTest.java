@@ -45,11 +45,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.client.RestTemplate;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
-import com.mdtlabs.coreplatform.common.model.entity.EmailTemplate;
-import com.mdtlabs.coreplatform.common.model.entity.Notification;
-import com.mdtlabs.coreplatform.common.model.entity.OutBoundEmail;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.EmailTemplate;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Notification;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundEmail;
 import com.mdtlabs.coreplatform.notificationservice.repository.EmailTemplateRepository;
 import com.mdtlabs.coreplatform.notificationservice.repository.OutBoundEmailRepository;
 import com.mdtlabs.coreplatform.notificationservice.service.impl.EmailServiceImpl;

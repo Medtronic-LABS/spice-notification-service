@@ -17,15 +17,17 @@ import javax.mail.Session;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
 
-import com.mdtlabs.coreplatform.common.model.dto.SmsDTO;
-import com.mdtlabs.coreplatform.common.model.dto.spice.NotificationDTO;
-import com.mdtlabs.coreplatform.common.model.dto.spice.OutBoundEmailDTO;
-import com.mdtlabs.coreplatform.common.model.entity.*;
-import org.apache.commons.lang.StringUtils;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.SmsDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.NotificationDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.OutBoundEmailDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.*;
+
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.cloud.client.ServiceInstance;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.notificationservice.util.TestConstants;
 
 public class TestDataProvider {
 
@@ -33,7 +35,7 @@ public class TestDataProvider {
         Role role = new Role();
         role.setId(TestConstants.ONE);
         role.setName(Constants.ROLE_NAME_CLAIM);
-        role.setLevel(TestConstants.SITE_LEVEL);
+        role.setLevel(TestConstants.ONE);
         return role;
     }
 
@@ -44,7 +46,7 @@ public class TestDataProvider {
         organization.setFormDataId(TestConstants.ONE);
         organization.setName(TestConstants.COUNTRY_NAME);
         organization.setSequence(TestConstants.ZERO);
-        organization.setTenantId(TestConstants.ONE);
+//        organization.setTenantId(TestConstants.ONE);
         organization.setParentOrganizationId(TestConstants.FIVE);
         organization.setFormDataId(TestConstants.ONE);
         organization.setActive(Boolean.TRUE);

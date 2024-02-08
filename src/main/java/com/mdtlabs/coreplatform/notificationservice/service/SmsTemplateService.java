@@ -3,7 +3,7 @@ package com.mdtlabs.coreplatform.notificationservice.service;
 
 import java.util.List;
 
-import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplate;
 
 /**
  * <p>

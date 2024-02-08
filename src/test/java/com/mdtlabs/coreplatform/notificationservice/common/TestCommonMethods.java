@@ -13,7 +13,7 @@ import com.twilio.Twilio;
 import org.mockito.MockedStatic;
 import org.mockito.stubbing.Answer;
 
-import com.mdtlabs.coreplatform.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;
 
 public class TestCommonMethods {

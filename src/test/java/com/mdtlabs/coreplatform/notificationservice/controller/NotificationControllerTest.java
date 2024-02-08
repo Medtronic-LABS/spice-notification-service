@@ -13,8 +13,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 
-import com.mdtlabs.coreplatform.common.model.dto.spice.NotificationDTO;
-import com.mdtlabs.coreplatform.common.model.entity.Notification;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.NotificationDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Notification;
 import com.mdtlabs.coreplatform.notificationservice.message.SuccessResponse;
 import com.mdtlabs.coreplatform.notificationservice.service.NotificationService;
 import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;

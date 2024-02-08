@@ -16,13 +16,14 @@ import com.amazonaws.services.sns.AmazonSNS;
 import com.amazonaws.services.sns.AmazonSNSClientBuilder;
 import com.amazonaws.services.sns.model.PublishRequest;
 import com.amazonaws.services.sns.model.PublishResult;
-import com.mdtlabs.coreplatform.common.model.entity.OutBoundSMS;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsService;
 import com.twilio.Twilio;
 import com.twilio.rest.api.v2010.account.Message;
 import com.twilio.type.PhoneNumber;
 
-import net.javacrumbs.shedlock.core.SchedulerLock;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
+
 
 /**
  * This class performs scheduling cron jobs for sms.
@@ -67,7 +68,7 @@ public class SmsScheduler {
 	 */
 	@Scheduled(cron = "${scheduler.cron.sms}")
 	@SchedulerLock(name = "TaskScheduler_sms", 
-    lockAtLeastForString = "${app.shedlock.sms.start}", lockAtMostForString = "${app.shedlock.sms.stop}")
+    lockAtLeastFor = "${app.shedlock.sms.start}", lockAtMostFor = "${app.shedlock.sms.stop}")
 	public void scheduleTaskUsingCronExpression() {
 		if (Boolean.parseBoolean(enableSMSNotificationTwilio)) {
 			List<OutBoundSMS> smsList = smsService.getOutBoundSms();
@@ -93,7 +94,7 @@ public class SmsScheduler {
 	
 	@Scheduled(cron = "${scheduler.cron.sms}")
 	@SchedulerLock(name = "TaskScheduler_sms", 
-    lockAtLeastForString = "${app.shedlock.sms.start}", lockAtMostForString = "${app.shedlock.sms.stop}")
+    lockAtLeastFor = "${app.shedlock.sms.start}", lockAtMostFor = "${app.shedlock.sms.stop}")
     public void sendSMS() {
         if (Boolean.parseBoolean(enableSMSNotificationSNS)) {
             List<OutBoundSMS> smsList = smsService.getOutBoundSms();

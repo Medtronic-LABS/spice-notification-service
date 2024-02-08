@@ -15,7 +15,7 @@ import javax.mail.Authenticator;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.InternetAddress;
 
-import org.apache.commons.lang.StringUtils; 
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
@@ -28,12 +28,12 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.logger.Logger;
-import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
-import com.mdtlabs.coreplatform.common.model.entity.EmailTemplate;
-import com.mdtlabs.coreplatform.common.model.entity.Notification;
-import com.mdtlabs.coreplatform.common.model.entity.OutBoundEmail;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.logger.Logger;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.EmailTemplate;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Notification;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundEmail;
 import com.mdtlabs.coreplatform.notificationservice.repository.EmailTemplateRepository;
 import com.mdtlabs.coreplatform.notificationservice.repository.OutBoundEmailRepository;
 import com.mdtlabs.coreplatform.notificationservice.service.EmailService;

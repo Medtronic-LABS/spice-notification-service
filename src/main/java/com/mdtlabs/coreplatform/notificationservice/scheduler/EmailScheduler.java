@@ -10,11 +10,11 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 
-import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
-import com.mdtlabs.coreplatform.common.model.entity.OutBoundEmail;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundEmail;
 import com.mdtlabs.coreplatform.notificationservice.service.EmailService;
 
-import net.javacrumbs.shedlock.core.SchedulerLock;
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 
 
 /**
@@ -38,7 +38,7 @@ public class EmailScheduler {
 	 */
 	@Scheduled(cron = "${scheduler.cron.email}")
 	@SchedulerLock(name = "TaskScheduler_email", 
-    lockAtLeastForString = "${app.shedlock.email.start}", lockAtMostForString = "${app.shedlock.email.stop}")
+    lockAtLeastFor = "${app.shedlock.email.start}", lockAtMostFor = "${app.shedlock.email.stop}")
 	public void scheduleTaskUsingCronExpression() {
 		if (Boolean.parseBoolean(enableEmailNotification)) {
 			List<OutBoundEmail> mails = emailService.getOutBoundEmails();

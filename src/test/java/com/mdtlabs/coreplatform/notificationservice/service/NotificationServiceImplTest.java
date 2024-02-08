@@ -17,9 +17,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.model.dto.EmailDTO;
-import com.mdtlabs.coreplatform.common.model.entity.Notification;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.model.dto.EmailDTO;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.Notification;
 import com.mdtlabs.coreplatform.notificationservice.repository.NotificationRepository;
 import com.mdtlabs.coreplatform.notificationservice.service.impl.NotificationServiceImpl;
 import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;

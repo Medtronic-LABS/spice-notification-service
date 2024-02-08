@@ -11,8 +11,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.mdtlabs.coreplatform.common.Constants;
-import com.mdtlabs.coreplatform.common.model.entity.SMSTemplate;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
+import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplate;
 import com.mdtlabs.coreplatform.notificationservice.repository.SmsTemplateRepository;
 import com.mdtlabs.coreplatform.notificationservice.service.impl.SmsTemplateServiceImpl;
 import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;
