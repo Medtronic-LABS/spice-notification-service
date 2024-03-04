@@ -16,7 +16,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import com.mdtlabs.coreplatform.notificationservice.AuthenticationFilter;
+import com.mdtlabs.coreplatform.commonservice.AuthenticationFilter;
+import com.mdtlabs.coreplatform.commonservice.common.Constants;
 
 import net.javacrumbs.shedlock.core.LockProvider;
 import net.javacrumbs.shedlock.provider.jdbctemplate.JdbcTemplateLockProvider;
@@ -70,7 +71,7 @@ public class SecurityConfiguration {
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http, AuthenticationFilter authenticationFilter)
 			throws Exception {
-
+		authenticationFilter.setServiceName(Constants.NOTIFICATION_SERVICE);
 		http.cors(Customizer.withDefaults()).authorizeHttpRequests((requests) -> requests.anyRequest().authenticated())
 				.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class)
 				.exceptionHandling((exception) -> exception
@@ -80,7 +81,6 @@ public class SecurityConfiguration {
 				}).csrf((csrf) -> {
 					csrf.disable();
 				}).httpBasic(Customizer.withDefaults());
-
 		return http.build();
 	}
 
