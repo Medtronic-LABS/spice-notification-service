@@ -52,14 +52,6 @@
 			<artifactId>postgresql</artifactId>
 			<version>${postgres-version}</version>
 		</dependency>
-
-		<dependency>
-			<groupId>org.springdoc</groupId>
-			<artifactId>springdoc-openapi-webmvc-core</artifactId>
-			<version>${springdoc-webmvc-core.version}</version>
-		</dependency>
-
-
 		<dependency>
             <groupId>com.mdtlabs.coreplatform</groupId>
             <artifactId>common-service</artifactId>
@@ -131,6 +123,11 @@
 			<groupId>net.javacrumbs.shedlock</groupId>
 			<artifactId>shedlock-spring</artifactId>
 			<version>4.8.0</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>2.3.0</version>
 		</dependency>
 
 	</dependencies>

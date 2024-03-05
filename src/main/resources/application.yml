@@ -66,6 +66,10 @@ app:
 
 springdoc:
   packagesToScan: com.mdtlabs.coreplatform.notificationservice
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
    
 spicelog: 
    fileName: './log/SpiceApplicationLog.log'
