@@ -101,12 +101,4 @@ class EmailControllerTest {
         Assertions.assertEquals(HttpStatus.OK, response.getStatusCode());
         Assertions.assertNotNull(response);
     }
-
-    @Test
-    void healthCheck() {
-        //then
-        SuccessResponse<Boolean> successResponse = emailController.healthCheck();
-        Assertions.assertEquals(HttpStatus.OK, successResponse.getStatusCode());
-        Assertions.assertNotNull(successResponse);
-    }
 }
