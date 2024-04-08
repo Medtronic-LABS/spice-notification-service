@@ -5,6 +5,9 @@ import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
+
+import java.util.Arrays;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -44,29 +47,6 @@ public class SecurityConfiguration {
 	}
 
 	/**
-	 * This method is used to configure cors.
-	 *
-	 * @return CorsConfigurationSource - cors configuration
-	 */
-	@Bean
-	public CorsConfigurationSource corsConfigurationSource() {
-		final UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-		final CorsConfiguration config = new CorsConfiguration();
-		config.setAllowCredentials(Boolean.TRUE);
-		config.addAllowedOriginPattern("*");
-		config.addAllowedHeader("*");
-		config.addAllowedMethod(HttpMethod.HEAD);
-		config.addAllowedMethod(HttpMethod.GET);
-		config.addAllowedMethod(HttpMethod.PUT);
-		config.addAllowedMethod(HttpMethod.POST);
-		config.addAllowedMethod(HttpMethod.DELETE);
-		config.addAllowedMethod(HttpMethod.PATCH);
-		config.addAllowedMethod(HttpMethod.OPTIONS);
-		source.registerCorsConfiguration("*" + "/" + "*", config);
-		return source;
-	}
-
-	/**
 	 * This method is used to filter request.
 	 *
 	 * @param http - http request
@@ -77,15 +57,21 @@ public class SecurityConfiguration {
 	public SecurityFilterChain filterChain(HttpSecurity http, AuthenticationFilter authenticationFilter)
 			throws Exception {
 		authenticationFilter.setServiceName(Constants.NOTIFICATION_SERVICE);
-		http.cors(Customizer.withDefaults()).authorizeHttpRequests((requests) -> requests.anyRequest().authenticated())
-				.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class)
-				.exceptionHandling((exception) -> exception
-						.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-				.sessionManagement((session) -> {
-					session.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-				}).csrf((csrf) -> {
-					csrf.disable();
-				}).httpBasic(Customizer.withDefaults());
+		http.cors(cors -> cors.configurationSource(r -> {
+			CorsConfiguration configuration = new CorsConfiguration();
+			configuration.setAllowedOrigins(Arrays.asList("*"));
+			configuration.setAllowedMethods(Arrays.asList("*"));
+			configuration.setAllowedHeaders(Arrays.asList("*"));
+			return configuration;
+		})).authorizeHttpRequests((requests) -> requests.anyRequest().authenticated())
+		.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class)
+		.exceptionHandling((exception) -> exception
+				.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+		.sessionManagement((session) -> {
+			session.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+		}).csrf((csrf) -> {
+			csrf.disable();
+		}).httpBasic(Customizer.withDefaults());
 		return http.build();
 	}
 
