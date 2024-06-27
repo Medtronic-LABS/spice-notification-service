@@ -53,9 +53,17 @@ app:
    twilio-from-phoneno: ${TWILIO_FROM_PHONENO:+3535354}
    enable-sms-notification-twilio: ${ENABLE_SMS_NOTIFICATION_TWILIO}
    enable-sms-notification-sns: ${ENABLE_SMS_NOTIFICATION_SNS}
+   enable-sms-notification-digimiles: ${ENABLE_SMS_NOTIFICATION_DIGIMILES}
    aws-access-key: ${AWS_ACCESS_KEY}
    aws-secret-key: ${AWS_SECRET_KEY}
    aws-region: ${SERVER_REGION}
+   digimiles-url: ${DIGIMILES_SMS_URL}
+   digimiles-username: ${DIGIMILES_SMS_USERNAME}
+   digimiles-password: ${DIGIMILES_SMS_PASSWORD}
+   digimiles-type: ${DIGIMILES_SMS_TYPE}
+   digimiles-dlr: ${DIGIMILES_SMS_DLR}
+   digimiles-sender: ${DIGIMILES_SMS_SENDER}
+
    shedlock:
       sms:
          start: ${SHEDLOCK_SMS_START}
