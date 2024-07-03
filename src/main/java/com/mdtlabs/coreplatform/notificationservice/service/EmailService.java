@@ -8,73 +8,87 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundEmail;
 
 /**
  * <p>
- * This an interface class for email service you can implemented this class in
- * any class.
+ * EmailService is an interface for an email service that defines several methods for sending and managing emails.
  * </p>
  *
- * @author VigneshKumar created on July 22, 2022
+ * @author vishwa-i2it created on Mar 23, 2023
  */
+
 public interface EmailService {
 
-	/**
-	 * Send email using notification service and implement new runnable thread.
-	 *
-	 * @param email - email entity
-	 * @return boolean - response of email sent or not
-	 */
-	boolean sendEmailNotification(EmailDTO email);
+    /**
+     * <p>
+     * This method is used to send email notification using the given email dto.
+     * </p>
+     *
+     * @param email {@link EmailDTO} The notification email that need to be sent is given
+     * @return The notification email is created and a boolean value is returned
+     */
+    boolean sendEmailNotification(EmailDTO email);
 
-	/**
-	 * This method is used to send email using smtp.
-	 *
-	 * @param emailDto - email dto
-	 * @return boolean - response of email sent or not
-	 */
-	boolean sendEmailUsingStmp(EmailDTO emailDto);
+    /**
+     * <p>
+     * This method is used to send email notification using the given email dto.
+     * </p>
+     *
+     * @param emailDto {@link EmailDTO} The notification email that need to be sent is given
+     * @return The notification email is sent and a boolean value is returned
+     */
+    boolean sendEmailUsingStmp(EmailDTO emailDto);
 
-	/**
-	 * This method is used to get email template.
-	 *
-	 * @param type - template param
-	 * @param appType - application type
-	 * @return EmailTemplate - template entity
-	 */
-	EmailTemplate getEmailTemplate(String type, String appType);
+    /**
+     * <p>
+     * This method used to get an email template based on its type and application type.
+     * </p>
+     *
+     * @param type    {@link String} The type of email template for which the email template is being retrieved is given
+     * @param appType {@link String} The type of application for which the email template is being retrieved is given
+     * @return {@link EmailTemplate} The email template for the given type and app type is returned
+     */
+    EmailTemplate getEmailTemplate(String type, String appType);
 
-	/**
-	 * <p>
-	 * Used to create notification when project is created, approval send, approved
-	 * and rejected and send email to the respective head with project approval
-	 * status.
-	 * </p>
-	 *
-	 * @param email      - email for approval
-	 * @param sendStatus - status of email
-	 * @return message - success or error
-	 */
-	String createNotificationAndSendEmail(EmailDTO email, String sendStatus);
+    /**
+     * <p>
+     * This method is used to create a notification and sends an email with a specified send status.
+     * </p>
+     *
+     * @param email      {@link EmailDTO} The EmailDTO that contains the details of the email to be sent,
+     *                   such as the recipient email address, subject, and message body is given
+     * @param sendStatus {@link String} The status of the email sending process is given
+     * @return {@link String} The success or failure message is returned
+     */
+    String createNotificationAndSendEmail(EmailDTO email, String sendStatus);
 
-	/**
-	 * Creates a outboundemails.
-	 *
-	 * @param outBoundEmail - out bound email
-	 * @return OutBoundEmail - out bound email entity
-	 */
-	public OutBoundEmail createOutBoundEmail(OutBoundEmail outBoundEmail);
+    /**
+     * <p>
+     * This method is used to create an outbound email using the provided outbound email details.
+     * </p>
+     *
+     * @param outBoundEmail {@link OutBoundEmail} The necessary information to create an outbound
+     *                      email, such as the recipient's email address, the subject,
+     *                      and the body of the email is given
+     * @return {@link OutBoundEmail} The outbound email is created and returned
+     */
+    public OutBoundEmail createOutBoundEmail(OutBoundEmail outBoundEmail);
 
-	/**
-	 * Updates the outbound email.
-	 *
-	 * @param outBoundEmails - list of out bound emails
-	 * @return List(OutBoundEmail) - list of out bound emails
-	 */
-	public List<OutBoundEmail> updateOutBoundEmails(List<OutBoundEmail> outBoundEmails);
+    /**
+     * <p>
+     * This method is used to update the outbound email using the provided outbound emails.
+     * </p>
+     *
+     * @param outBoundEmails {@link List<OutBoundEmail>} A list of OutBoundEmail objects that need to be
+     *                       updated is given
+     * @return {@link List<OutBoundEmail>} The list of OutBoundEmails is updated and returned
+     */
+    public List<OutBoundEmail> updateOutBoundEmails(List<OutBoundEmail> outBoundEmails);
 
-	/**
-	 * Get outbound email.
-	 *
-	 * @return list of OutBoundEmail
-	 */
-	List<OutBoundEmail> getOutBoundEmails();
+    /**
+     * <p>
+     * This method is used to get all outbound emails with a specified number of email retry attempts.
+     * </p>
+     *
+     * @return {@link List<OutBoundEmail>} A list of outbound emails is returned
+     */
+    List<OutBoundEmail> getOutBoundEmails();
 
 }

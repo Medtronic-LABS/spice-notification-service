@@ -22,60 +22,60 @@ import com.mdtlabs.coreplatform.notificationservice.service.EmailService;
 
 /**
  * <p>
- * Email Controller used to perform any action related to Email services track
- * like read and write.
+ * The EmailController class contains methods for sending email notifications, retrieving
+ * email templates, creating outbound emails.
  * </p>
  *
- * @author VigneshKumar created on 22 July 2022
- * 
+ * @author Prabu created on 20 Feb 2023
  */
 @RestController
 @RequestMapping(value = "/email")
 public class EmailController {
 
-	@Autowired
-	private EmailService emailService;
-	
-	private ModelMapper modelMapper = new ModelMapper();
+    @Autowired
+    private EmailService emailService;
 
-	/**
-	 * <p>
-	 * Send Email using email dto object.
-	 * </p>
-	 *
-	 * @param emailDto - email dto
-	 * @return Boolean - success response
-	 */
-	@PostMapping(value = "/send-email")
-	public SuccessResponse<Boolean> sendEmailNotification(@RequestBody EmailDTO emailDto) {
-		return new SuccessResponse<>(SuccessCode.SEND_EMAIL_USING_SMTP,
-				emailService.sendEmailNotification(emailDto), HttpStatus.OK);
-	}
+    private ModelMapper modelMapper = new ModelMapper();
 
-	/**
-	 * <p>
-	 * Get email template entity based on type.
-	 * </p>
-	 *
-	 * @param type - email template type
-	 * @param appType - application type.
-	 * @return Email Template Entity
-	 */
-	@GetMapping(value = "/email-type/{type}/{appType}")
-	public ResponseEntity<EmailTemplate> getEmailTemplate(@PathVariable(Constants.TYPE) String type,
-			@PathVariable(Constants.APP_TYPE) String appType) {
-		return ResponseEntity.ok().body(emailService.getEmailTemplate(type, appType));
-	}
+    /**
+     * <p>
+     * This method is used to send email notification using the given email dto.
+     * </p>
+     *
+     * @param emailDto {@link EmailDTO} The notification email that need to be sent is given
+     * @return {@link SuccessResponse<Boolean>} The notification email is sent and returned with the status
+     */
+    @PostMapping(value = "/send-email")
+    public SuccessResponse<Boolean> sendEmailNotification(@RequestBody EmailDTO emailDto) {
+        return new SuccessResponse<>(SuccessCode.SEND_EMAIL_USING_SMTP,
+                emailService.sendEmailNotification(emailDto), HttpStatus.OK);
+    }
 
-	/**
-	 * <p>
-	 * Creates a outboundemail entity .
-	 * </p>
-	 *
-	 * @param email - out bound email
-	 * @return Email Template Entity
-	 */
-	@PostMapping(value = "/create")
+    /**
+     * <p>
+     * This method used to get an email template based on its type and application type.
+     * </p>
+     *
+     * @param type    {@link String} The type of email template for which the email template is being retrieved is given
+     * @param appType {@link String} The type of application for which the email template is being retrieved is given
+     * @return {@link ResponseEntity<EmailTemplate>} The email template for the given type and app type is
+     * returned with the status
+     */
+    @GetMapping(value = "/email-type/{type}/{appType}")
+    public ResponseEntity<EmailTemplate> getEmailTemplate(@PathVariable(Constants.TYPE) String type,
+                                                          @PathVariable(Constants.APP_TYPE) String appType) {
+        return ResponseEntity.ok().body(emailService.getEmailTemplate(type, appType));
+    }
+
+    /**
+     * <p>
+     * This method is used to create an outbound email using the given outbound email dto.
+     * </p>
+     *
+     * @param emailDto {@link OutBoundEmailDTO} The outbound email that need to be created is given
+     * @return {@link ResponseEntity<Boolean>} The created outbound email is returned with the status
+     */
+    @PostMapping(value = "/create")
     public ResponseEntity<Boolean> createOutBoundEmail(@RequestBody OutBoundEmailDTO emailDto) {
         OutBoundEmail outBoundEmail = emailService.createOutBoundEmail(modelMapper.map(emailDto, OutBoundEmail.class));
         return ResponseEntity.ok().body(null != outBoundEmail);

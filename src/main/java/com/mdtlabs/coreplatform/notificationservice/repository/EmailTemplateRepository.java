@@ -9,35 +9,33 @@ import org.springframework.stereotype.Repository;
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.EmailTemplate;
 
-
 /**
  * <p>
- * This is the repository class for communicate link between server side and
- * database. This class used to perform all the email template module action in
- * database. In query annotation (nativeQuery = true) the below query perform
- * like SQL. Otherwise its perform like HQL default value for nativeQuery FALSE
+ * EmailTemplateRepository is a Java interface defining a repository for the EmailTemplate entity.
+ * It extends two other repository interfaces, JpaRepository and PagingAndSortingRepository,
+ * which provide basic CRUD operations and pagination/sorting functionality respectively.
  * </p>
  *
- * @author VigneshKumar created on Oct 16, 2020
- *
+ * @author Prabu created on Sep 16, 2022
  */
 @Repository
 public interface EmailTemplateRepository
-	extends JpaRepository<EmailTemplate, Long>, PagingAndSortingRepository<EmailTemplate, Long> {
+        extends JpaRepository<EmailTemplate, Long>, PagingAndSortingRepository<EmailTemplate, Long> {
 
-	public static final String GET_TEMPLATE_BY_TYPE = "select emailTemplate from EmailTemplate "
-		+ "as emailTemplate where emailTemplate.type = :type and emailTemplate.appType = :appType";
+    public static final String GET_TEMPLATE_BY_TYPE = "select emailTemplate from EmailTemplate "
+            + "as emailTemplate where emailTemplate.type = :type and emailTemplate.appType = :appType";
 
-	/**
-	 * <p>
-	 * Get template value by type.
-	 * </p>
-	 *
-	 * @param type - template type
-	 * @param appType - template application type
-	 * @return Email Template Entity
-	 */
-	@Query(value = GET_TEMPLATE_BY_TYPE)
-	public EmailTemplate getTemplate(@Param(Constants.TYPE) String type, @Param(Constants.APP_TYPE) String appType);
+    /**
+     * <p>
+     * This method used to get an email template based on its type and application type.
+     * </p>
+     *
+     * @param type    {@link String} The type of email template for which the email template is being retrieved is given
+     * @param appType {@link String} The type of application for which the email template is being retrieved is given
+     * @return {@link EmailTemplate} The email template for the given type and app type is retrieved from the database
+     * and returned
+     */
+    @Query(value = GET_TEMPLATE_BY_TYPE)
+    public EmailTemplate getTemplate(@Param(Constants.TYPE) String type, @Param(Constants.APP_TYPE) String appType);
 
 }

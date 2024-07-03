@@ -7,29 +7,40 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 
 /**
  * <p>
- * This an interface class for SMS service you can implemented this class in any
- * class.
+ * SmsService is an interface for a service that deals with OutBoundSMS.
  * </p>
  *
  * @author Jeyaharini T A
  */
 public interface SmsService {
 
-	/**
-	 * To send SMS to the phone number.
-	 *
-	 * @param smsDataList - list of sms dto
-	 * @return boolean - true or false on save sms
-	 */
-	boolean saveOutBoundSms(List<SmsDTO> smsDataList);
+    /**
+     * <p>
+     * This method is used to save outbound sms using the given list of sms DTOs.
+     * </p>
+     *
+     * @param smsDataList {@link List<SmsDTO>} The list of sms DTO that need to be created is given
+     * @return Returns a boolean value after the outbound sms is created
+     */
+    boolean saveOutBoundSms(List<SmsDTO> smsDataList);
 
-	/**
-	 * To get all yet to process SMS.
-	 *
-	 * @return list of OutBoundSMS
-	 */
-	public List<OutBoundSMS> getOutBoundSms();
+    /**
+     * <p>
+     * This method is used to get all outbound SMS messages.
+     * </p>
+     *
+     * @return {@link List<OutBoundSMS>} A list of OutBoundSMS is returned
+     */
+    public List<OutBoundSMS> getOutBoundSms();
 
-	public List<OutBoundSMS> updateOutBoundSms(List<OutBoundSMS> outBoundSms);
+    /**
+     * <p>
+     * This method is used to save and to update a list of OutBoundSMSs.
+     * </p>
+     *
+     * @param outBoundSms {@link List<OutBoundSMS>} The list of OutBoundSMSs that need to be updated is given
+     * @return {@link List<OutBoundSMS>} The list of OutBoundSMSs is returned after the outboundSmsList is updated
+     */
+    public List<OutBoundSMS> updateOutBoundSms(List<OutBoundSMS> outBoundSms);
 
 }

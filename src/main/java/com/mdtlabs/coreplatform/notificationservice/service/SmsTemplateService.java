@@ -1,28 +1,36 @@
 package com.mdtlabs.coreplatform.notificationservice.service;
 
-
 import java.util.List;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplate;
 
 /**
  * <p>
- * This an interface class for SMS template service you can implemented this class in any
- * class.
+ * SmsTemplateService is an interface for a service that deals with SMS templates.
  * </p>
  *
- * @author Jeyaharini T A
+ * @author Prabhu Created on Mar 23, 2023
  */
 public interface SmsTemplateService {
 
-	SMSTemplate getSmsTemplateValues(String templateType);
-
-	/**
+    /**
      * <p>
-     * Gets list of SMS template by type.
+     * This method is used to get an SMSTemplate by its type.
      * </p>
      *
-     * @return List - list of sms template
+     * @param templateType {@link String} The type of SMS template that needs to be found is given
+     * @return {@link SMSTemplate} The SMSTemplate for the given template type is returned
+     */
+    SMSTemplate getSmsTemplateValues(String templateType);
+
+    /**
+     * <p>
+     * This method is used to get a list of SMS templates based on a list of given SMSTemplate types.
+     * </p>
+     *
+     * @param list {@link List<String>} The list of SMS template types that need to be found is given
+     * @return {@link List<SMSTemplate>} A list of SMSTemplate for the given list of SMS template
+     * types is returned
      */
     List<SMSTemplate> getSMSTemplates(List<String> list);
 

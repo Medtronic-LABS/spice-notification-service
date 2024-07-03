@@ -16,93 +16,96 @@ import com.mdtlabs.coreplatform.notificationservice.service.NotificationService;
 
 /**
  * <p>
- * This service class contain all the business logic for notification module and
- * perform all the notification operation here.
+ * NotificationServiceImpl class implements a NotificationService interface and provides methods for saving, updating,
+ * deleting, and retrieving notifications, as well as creating and sending email notifications using a thread pool.
  * </p>
  *
- * @author VigneshKumar created on July 22, 2022
+ * @author Prabu created on Sep 16, 2022
  */
 @Service
 public class NotificationServiceImpl implements NotificationService {
 
-	private ExecutorService executor;
+    private ExecutorService executor;
 
-	@Autowired
-	private NotificationRepository notificationRepository;
+    @Autowired
+    private NotificationRepository notificationRepository;
 
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public Notification saveNotification(Notification notification) {
-		return notificationRepository.save(notification);
-	}
+    /**
+     * <p>
+     * This constructor is used to create new thread from thread pool for executor object.
+     * </p>
+     */
+    public NotificationServiceImpl() {
+        executor = Executors.newCachedThreadPool();
+    }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public List<Notification> getAllNotification() {
-		return notificationRepository.getAllNotification();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Notification saveNotification(Notification notification) {
+        return notificationRepository.save(notification);
+    }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public Notification updateNotification(Notification notification) {
-		return notificationRepository.save(notification);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Notification> getAllNotification() {
+        return notificationRepository.getAllNotification();
+    }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public int deleteNotificationById(long notificationId) {
-		return notificationRepository.updateNotificationStatusById(notificationId);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Notification updateNotification(Notification notification) {
+        return notificationRepository.save(notification);
+    }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public Notification getNotificationById(long notificationId) {
-		return notificationRepository.getNotificationById(notificationId);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int deleteNotificationById(long notificationId) {
+        return notificationRepository.updateNotificationStatusById(notificationId);
+    }
 
-	@Override
-	public String createNotificationAndSendEmail(EmailDTO email, String sendStatus) {
-		try {
-			Notification notification = new Notification(email.getSubject(),
-				email.getBody(), email.getToMails());
-			notification.setStatus(Constants.ERROR.equalsIgnoreCase(sendStatus) 
-				? Constants.NOTIFICATION_STATUS_FAILED : Constants.NOTIFICATION_STATUS_PROCESSED);
-			if (null != saveNotification(notification)) {
-				return Constants.SUCCESS;
-			} else {
-				Logger.logInfo(Constants.SAVING_EMAIL_NOTIFICATION_ERROR);
-				return Constants.ERROR;
-			}
-		} catch (Exception error) {
-			Logger.logError(error);
-			return Constants.ERROR;
-		}
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Notification getNotificationById(long notificationId) {
+        return notificationRepository.getNotificationById(notificationId);
+    }
 
-	/**
-	 * <p>
-	 * Create new thread from thread pool for executor object.
-	 * </p>
-	 */
-	public NotificationServiceImpl() {
-		executor = Executors.newCachedThreadPool();
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String createNotificationAndSendEmail(EmailDTO email, String sendStatus) {
+        try {
+            Notification notification = new Notification(email.getSubject(),
+                    email.getBody(), email.getToMails());
+            notification.setStatus(Constants.ERROR.equalsIgnoreCase(sendStatus)
+                    ? Constants.NOTIFICATION_STATUS_FAILED : Constants.NOTIFICATION_STATUS_PROCESSED);
+            if (null != saveNotification(notification)) {
+                return Constants.SUCCESS;
+            } else {
+                Logger.logInfo(Constants.SAVING_EMAIL_NOTIFICATION_ERROR);
+                return Constants.ERROR;
+            }
+        } catch (Exception error) {
+            Logger.logError(error);
+            return Constants.ERROR;
+        }
+    }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public void executeRunnable(Runnable runnable) {
-		executor.execute(runnable);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    public void executeRunnable(Runnable runnable) {
+        executor.execute(runnable);
+    }
 
 }

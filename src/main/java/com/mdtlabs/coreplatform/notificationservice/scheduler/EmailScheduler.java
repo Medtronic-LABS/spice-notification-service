@@ -16,47 +16,51 @@ import com.mdtlabs.coreplatform.notificationservice.service.EmailService;
 
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 
-
 /**
- * This class perform scheduling cron jobs for email.
- * 
- * @author Karthick Murugesan
+ * <p>
+ * EmailScheduler class schedules and sends out emails based on a cron
+ * expression and updates the status of the sent emails.
+ * </p>
+ *
+ * @author Prabu Created on 23 Mar 2023
  */
 @EnableScheduling
 @Configuration
 @ConditionalOnProperty(name = "spring.enable.scheduling.email")
 public class EmailScheduler {
 
-	@Autowired
-	private EmailService emailService;
-	
-	@Value("${app.mail-send}")
-	private String enableEmailNotification;
+    @Autowired
+    private EmailService emailService;
 
-	/**
-	 * Schedules unprocessed mail based on cron expression.
-	 */
-	@Scheduled(cron = "${scheduler.cron.email}")
-	@SchedulerLock(name = "TaskScheduler_email", 
-    lockAtLeastFor = "${app.shedlock.email.start}", lockAtMostFor = "${app.shedlock.email.stop}")
-	public void scheduleTaskUsingCronExpression() {
-		if (Boolean.parseBoolean(enableEmailNotification)) {
-			List<OutBoundEmail> mails = emailService.getOutBoundEmails();
-			List<OutBoundEmail> emailsListToUpdate = new ArrayList<>();
-			if (!mails.isEmpty()) {
-				for (OutBoundEmail outBoundEmail : mails) {
-					EmailDTO mail = new EmailDTO(outBoundEmail.getTo(), outBoundEmail.getCc(), outBoundEmail.getBcc(),
-							outBoundEmail.getSubject(), outBoundEmail.getBody());
-					boolean isSended = emailService.sendEmailNotification(mail);
-					if (isSended) {
-						outBoundEmail.setProcessed(isSended);
-					} else {
-						outBoundEmail.setRetryAttempts(outBoundEmail.getRetryAttempts() + 1);
-					}
-					emailsListToUpdate.add(outBoundEmail);
-				}
-				emailService.updateOutBoundEmails(emailsListToUpdate);
-			}
-		}
-	}
+    @Value("${app.mail-send}")
+    private String enableEmailNotification;
+
+    /**
+     * <p>
+     * This method is used to send out emails based on a cron expression and to update the status of the sent emails.
+     * </p>
+     */
+    @Scheduled(cron = "${scheduler.cron.email}")
+    @SchedulerLock(name = "TaskScheduler_email",
+            lockAtLeastFor = "${app.shedlock.email.start}", lockAtMostFor = "${app.shedlock.email.stop}")
+    public void scheduleTaskUsingCronExpression() {
+        if (Boolean.parseBoolean(enableEmailNotification)) {
+            List<OutBoundEmail> mails = emailService.getOutBoundEmails();
+            List<OutBoundEmail> emailsListToUpdate = new ArrayList<>();
+            if (!mails.isEmpty()) {
+                for (OutBoundEmail outBoundEmail : mails) {
+                    EmailDTO mail = new EmailDTO(outBoundEmail.getTo(), outBoundEmail.getCc(), outBoundEmail.getBcc(),
+                            outBoundEmail.getSubject(), outBoundEmail.getBody());
+                    boolean isSended = emailService.sendEmailNotification(mail);
+                    if (isSended) {
+                        outBoundEmail.setProcessed(isSended);
+                    } else {
+                        outBoundEmail.setRetryAttempts(outBoundEmail.getRetryAttempts() + 1);
+                    }
+                    emailsListToUpdate.add(outBoundEmail);
+                }
+                emailService.updateOutBoundEmails(emailsListToUpdate);
+            }
+        }
+    }
 }

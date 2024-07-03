@@ -15,13 +15,14 @@ import net.javacrumbs.shedlock.spring.annotation.EnableSchedulerLock;
 
 /**
  * <p>
- * Notification based operation performed in this service.
+ * NotificationServiceMain is the main class for a Spring Boot application that enables scheduling,
+ * and Feign clients.
  * </p>
  *
  * @author Vigneshkumar created on Jun 30, 2022.
  */
-@SpringBootApplication(exclude = { UserDetailsServiceAutoConfiguration.class,
-        RedisRepositoriesAutoConfiguration.class })
+@SpringBootApplication(exclude = {UserDetailsServiceAutoConfiguration.class,
+        RedisRepositoriesAutoConfiguration.class})
 @ComponentScan(value = Constants.PACKAGE_CORE_PLATFORM)
 // @EnableEurekaClient
 @EnableScheduling
@@ -29,12 +30,14 @@ import net.javacrumbs.shedlock.spring.annotation.EnableSchedulerLock;
 @EnableSchedulerLock(defaultLockAtMostFor = "${app.shedlock.sms.start}")
 public class NotificationServiceMain {
 
-	/**
-	 * This is the main method where the execution starts.
-	 *
-	 * @param args - argument array to be passed
-	 */
-	public static void main(String[] args) {
-		SpringApplication.run(NotificationServiceMain.class, args);
-	}
+    /**
+     * <p>
+     * This is the main function that runs the NotificationServiceApplication class in a Spring Boot application.
+     * </p>
+     *
+     * @param args {@link String} Argument array to be passed is given
+     */
+    public static void main(String[] args) {
+        SpringApplication.run(NotificationServiceMain.class, args);
+    }
 }

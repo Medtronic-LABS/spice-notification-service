@@ -35,44 +35,46 @@ import com.twilio.type.PhoneNumber;
 
 import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 
-
 /**
- * This class performs scheduling cron jobs for sms.
- * 
- * @author Karthick Murugesan
+ * <p>
+ * SmsScheduler class schedules and sends SMS notifications using either Twilio API or AWS SNS
+ * and updates the status of the sent messages.
+ * </p>
+ *
+ * @author ShrikanthC Mar 24, 2023
  */
 @EnableScheduling
 @Configuration
 @ConditionalOnProperty(name = "spring.enable.scheduling.sms")
 public class SmsScheduler {
 
-	@Autowired
-	private SmsService smsService;
+    @Autowired
+    private SmsService smsService;
 
-	@Value("${app.twilio-account-sid}")
-	private String twilioAccountSid;
+    @Value("${app.twilio-account-sid}")
+    private String twilioAccountSid;
 
-	@Value("${app.twilio-auth-token}")
-	private String twilioAuthToken;
+    @Value("${app.twilio-auth-token}")
+    private String twilioAuthToken;
 
-	@Value("${app.twilio-from-phoneno}")
-	private String twilioFromPhoneno;
+    @Value("${app.twilio-from-phoneno}")
+    private String twilioFromPhoneno;
 
-	@Value("${app.enable-sms-notification-twilio}")
-	private String enableSMSNotificationTwilio;
-	
-	@Value("${app.enable-sms-notification-sns}")
+    @Value("${app.enable-sms-notification-twilio}")
+    private String enableSMSNotificationTwilio;
+
+    @Value("${app.enable-sms-notification-sns}")
     private String enableSMSNotificationSNS;
-	
-	@Value("${app.aws-access-key}")
-	private String awsAccessKey;
-	
-	@Value("${app.aws-secret-key}")
+
+    @Value("${app.aws-access-key}")
+    private String awsAccessKey;
+
+    @Value("${app.aws-secret-key}")
     private String awsSecretKey;
-	
-	@Value("${app.aws-region}")
+
+    @Value("${app.aws-region}")
     private String serverRegion;
-	
+
     @Value("${app.enable-sms-notification-digimiles}")
     private String enableSMSNotificationDigimiles;
 
@@ -94,38 +96,46 @@ public class SmsScheduler {
     @Value("${app.digimiles-sender}")
     private String digimilesSender;
 
-	/**
-	 * Schedules unprocessed sms based on cron expression.
-	 */
-	@Scheduled(cron = "${scheduler.cron.sms}")
-	@SchedulerLock(name = "TaskScheduler_sms", 
-    lockAtLeastFor = "${app.shedlock.sms.start}", lockAtMostFor = "${app.shedlock.sms.stop}")
-	public void scheduleTaskUsingCronExpression() {
-		if (Boolean.parseBoolean(enableSMSNotificationTwilio)) {
-			List<OutBoundSMS> smsList = smsService.getOutBoundSms();
-			List<OutBoundSMS> smsListToUpdate = new ArrayList<>();
-			if (!smsList.isEmpty()) {
-				Twilio.init(twilioAccountSid, twilioAuthToken);
-				for (OutBoundSMS outBoundSms : smsList) {
-					Message message = Message.creator(new PhoneNumber(outBoundSms.getPhoneNumber()),
-							new PhoneNumber(twilioFromPhoneno), outBoundSms.getBody()).create();
-					if (!Objects.isNull(message.getSid())) {
-						outBoundSms.setProcessed(true);
-					} else {
-						outBoundSms.setRetryAttempts(outBoundSms.getRetryAttempts() + 1);
-					}
-					smsListToUpdate.add(outBoundSms);
-				}
-				smsService.updateOutBoundSms(smsListToUpdate);
+    /**
+     * <p>
+     * This method is used to send SMS notifications using Twilio API based on a scheduled cron expression
+     * and to update the status of the sent messages.
+     * </p>
+     */
+    @Scheduled(cron = "${scheduler.cron.sms}")
+    @SchedulerLock(name = "TaskScheduler_sms",
+            lockAtLeastFor = "${app.shedlock.sms.start}", lockAtMostFor = "${app.shedlock.sms.stop}")
+    public void scheduleTaskUsingCronExpression() {
+        if (Boolean.parseBoolean(enableSMSNotificationTwilio)) {
+            List<OutBoundSMS> smsList = smsService.getOutBoundSms();
+            List<OutBoundSMS> smsListToUpdate = new ArrayList<>();
+            if (!smsList.isEmpty()) {
+                Twilio.init(twilioAccountSid, twilioAuthToken);
+                for (OutBoundSMS outBoundSms : smsList) {
+                    Message message = Message.creator(new PhoneNumber(outBoundSms.getPhoneNumber()),
+                            new PhoneNumber(twilioFromPhoneno), outBoundSms.getBody()).create();
+                    if (!Objects.isNull(message.getSid())) {
+                        outBoundSms.setProcessed(true);
+                    } else {
+                        outBoundSms.setRetryAttempts(outBoundSms.getRetryAttempts() + 1);
+                    }
+                    smsListToUpdate.add(outBoundSms);
+                }
+                smsService.updateOutBoundSms(smsListToUpdate);
 
-			}
-		}
+            }
+        }
 
-	}
-	
-	@Scheduled(cron = "${scheduler.cron.sms}")
-	@SchedulerLock(name = "TaskScheduler_sms", 
-    lockAtLeastFor = "${app.shedlock.sms.start}", lockAtMostFor = "${app.shedlock.sms.stop}")
+    }
+
+    /**
+     * <p>
+     * This method is used to send SMS notifications using AWS SNS and to update the status of the sent messages.
+     * </p>
+     */
+    @Scheduled(cron = "${scheduler.cron.sms}")
+    @SchedulerLock(name = "TaskScheduler_sms",
+            lockAtLeastFor = "${app.shedlock.sms.start}", lockAtMostFor = "${app.shedlock.sms.stop}")
     public void sendSMS() {
         if (Boolean.parseBoolean(enableSMSNotificationSNS)) {
             List<OutBoundSMS> smsList = smsService.getOutBoundSms();
@@ -151,7 +161,7 @@ public class SmsScheduler {
         }
 
     }
-	
+
     /**
      * <p>
      * Schedules unprocessed sms based on cron expression and sends to the corresponding user using digimiles.
@@ -159,7 +169,7 @@ public class SmsScheduler {
      */
     @Scheduled(cron = "${scheduler.cron.sms}")
     @SchedulerLock(name = "TaskScheduler_sms",
-            lockAtLeastFor = "${app.shedlock.sms.start}", lockAtMostFor= "${app.shedlock.sms.stop}")
+            lockAtLeastFor = "${app.shedlock.sms.start}", lockAtMostFor = "${app.shedlock.sms.stop}")
     public void sendSMSUsingDigimiles() {
         if (Boolean.parseBoolean(enableSMSNotificationDigimiles)) {
             List<OutBoundSMS> smsList = smsService.getOutBoundSms();

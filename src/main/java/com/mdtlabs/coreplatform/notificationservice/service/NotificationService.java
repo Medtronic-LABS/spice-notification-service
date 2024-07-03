@@ -7,74 +7,86 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.Notification;
 
 /**
  * <p>
- * This an interface class for Notification module you can implemented this
- * class in any class.
+ * This is an interface for a NotificationService in a Java program. It defines several methods for creating,
+ * retrieving, updating, and deleting notifications, as well as sending emails and creating
+ * new threads for the notification service.
  * </p>
  *
  * @author VigneshKumar created on July 22, 2022
- *
  */
 public interface NotificationService {
 
-	/**
-	 * This method is used to save notification.
-	 *
-	 * @param notification - entity
-	 * @return Notification - entity
-	 */
-	Notification saveNotification(Notification notification);
+    /**
+     * <p>
+     * This method is used to create a notification using given Notification details.
+     * </p>
+     *
+     * @param notification {@link Notification} The updated information for a notification that needs to
+     *                     be created is given
+     * @return {@link Notification} The notification is created for the given notification details and returned
+     */
+    Notification saveNotification(Notification notification);
 
-	/**
-	 * This method is used to get all notification.
-	 *
-	 * @return List(Notification) - list of entity
-	 */
-	List<Notification> getAllNotification();
+    /**
+     * <p>
+     * This method is used to retrieve all notifications from a database.
+     * </p>
+     *
+     * @return {@link List<Notification>} A list of notifications is returned
+     */
+    List<Notification> getAllNotification();
 
-	/**
-	 * This method is used to update notification.
-	 *
-	 * @param notification - entity
-	 * @return Notification - entity
-	 */
-	Notification updateNotification(Notification notification);
+    /**
+     * <p>
+     * This method is used to update a notification using given Notification details.
+     * </p>
+     *
+     * @param notification {@link Notification} The updated information for a notification that needs to
+     *                     be updated is given
+     * @return {@link Notification} The notification is updated for the given notification details and returned
+     */
+    Notification updateNotification(Notification notification);
 
-	/**
-	 * This method is used to delete notification by id.
-	 *
-	 * @param notificationId - id of the notification
-	 * @return int - deleted id
-	 */
-	int deleteNotificationById(long notificationId);
+    /**
+     * <p>
+     * This method used to delete the notification detail for the given ID.
+     * </p>
+     *
+     * @param notificationId The notification ID to delete a specific notification is given
+     * @return The notification for the given notification ID is deleted and
+     * the int value is returned
+     */
+    int deleteNotificationById(long notificationId);
 
-	/**
-	 * This method is used to get notification by id.
-	 *
-	 * @param notificationId - id of notification
-	 * @return Notification - entity
-	 */
-	Notification getNotificationById(long notificationId);
-	
-	/**
-	 * <p>
-	 * Used to create notification when project is created, approval send, approved
-	 * and rejected and send email to the respective head with project approval
-	 * status.
-	 * </p>
-	 *
-	 * @param email      - email for approval
-	 * @param sendStatus - status of message
-	 * @return String - success or error
-	 */
-	String createNotificationAndSendEmail(EmailDTO email, String sendStatus);
+    /**
+     * <p>
+     * This method used to get the notification detail for the given ID.
+     * </p>
+     *
+     * @param notificationId The notification ID to retrieve a specific notification is given
+     * @return {@link Notification} The notification for the given notification ID is returned
+     */
+    Notification getNotificationById(long notificationId);
 
-	/**
-	 * <p>
-	 * Execute method create new runnable thread for notification service.
-	 * </p>
-	 *
-	 * @param runnable - runnable thread
-	 */
-	void executeRunnable(Runnable runnable);
+    /**
+     * <p>
+     * This method is used to create a notification and sends an email with a specified send status.
+     * </p>
+     *
+     * @param email      {@link EmailDTO} The EmailDTO that contains the details of the email to be sent, such as the recipient
+     *                   email address, subject, and message body is given
+     * @param sendStatus {@link String} The status of the notification to be sent is given
+     * @return {@link String} The success or failure message is returned
+     */
+    String createNotificationAndSendEmail(EmailDTO email, String sendStatus);
+
+    /**
+     * <p>
+     * This method is used to create new runnable thread for notification service.
+     * </p>
+     *
+     * @param runnable {@link Runnable} A parameter that implements the Runnable interface is given
+     */
+    void executeRunnable(Runnable runnable);
 
 }

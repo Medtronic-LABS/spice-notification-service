@@ -10,14 +10,11 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplate;
 
 /**
  * <p>
- * This is the repository class for communicate link between server side and
- * database. This class used to perform all the notification related action in
- * database. In query annotation (nativeQuery = true) the below query perform
- * like SQL. Otherwise its perform like HQL default value for nativeQuery FALSE
+ * SmsTemplateRepository is a Java interface for a repository that communicates
+ * with a database to perform CRUD operations on `SMSTemplate` entities.
  * </p>
  *
  * @author VigneshKumar created on Oct 16, 2020
- *
  */
 @Repository
 public interface SmsTemplateRepository extends JpaRepository<SMSTemplate, Long> {
@@ -26,15 +23,25 @@ public interface SmsTemplateRepository extends JpaRepository<SMSTemplate, Long> 
 
     /**
      * <p>
-     * Gets list of SMS template.
+     * This method is used to get a list of SMS templates based on a list of given SMSTemplate types.
      * </p>
      *
-     * @param list - list of values
-     * @return List - list of SMS template
+     * @param list {@link List<String>} The list of SMS template types that need to be found is given
+     * @return {@link List<SMSTemplate>} A list of SMSTemplate for the given list of SMS template
+     * types is retrieved from the database and returned
      */
     @Query(value = GET_SMS_TEMPLATE)
     public List<SMSTemplate> getSMSTemplates(List<String> list);
-    
+
+    /**
+     * <p>
+     * This method is used to get an SMSTemplate by its type.
+     * </p>
+     *
+     * @param templateType {@link String} The type of SMS template that needs to be found is given
+     * @return {@link SMSTemplate} The SMSTemplate for the given template type is retrieved from the
+     * database and returned
+     */
     SMSTemplate findByType(String templateType);
 
 }

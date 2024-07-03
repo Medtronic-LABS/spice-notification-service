@@ -12,23 +12,29 @@ import com.mdtlabs.coreplatform.notificationservice.service.SmsTemplateService;
 
 /**
  * <p>
- * This service class contain all the business logic for notification module and
- * perform all the SMS template operation here.
+ * SmsTemplateServiceImpl class implements the SmsTemplateService interface and provides methods to retrieve SMS templates
+ * from a repository.
  * </p>
  *
- * @author VigneshKumar created on July 22, 2022
+ * @author Prabu created on Mar 23, 2023
  */
 @Service
 public class SmsTemplateServiceImpl implements SmsTemplateService {
 
-	@Autowired
-	SmsTemplateRepository smsTemplateRepository;
+    @Autowired
+    SmsTemplateRepository smsTemplateRepository;
 
-	@Override
-	public SMSTemplate getSmsTemplateValues(String templateType) {
-		return smsTemplateRepository.findByType(templateType);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public SMSTemplate getSmsTemplateValues(String templateType) {
+        return smsTemplateRepository.findByType(templateType);
+    }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<SMSTemplate> getSMSTemplates(List<String> list) {
         return smsTemplateRepository.getSMSTemplates(Constants.TEMPLATE_LIST);

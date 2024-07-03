@@ -11,22 +11,29 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundEmail;
 
 /**
  * <p>
- * This is the repository class for communicate link between server side and
- * database. This class used to perform all the notification related action in
- * database. In query annotation (nativeQuery = true) the below query perform
- * like SQL. Otherwise its perform like HQL default value for nativeQuery FALSE
+ * OutBoundEmailRepository is a java interface that extends the `JpaRepository` interface.
+ * It provides methods for performing CRUD operations on the `OutBoundEmail` entity.
  * </p>
  *
  * @author VigneshKumar created on Oct 16, 2020
- *
  */
 @Repository
 public interface OutBoundEmailRepository extends JpaRepository<OutBoundEmail, Long> {
 
-	public static final String GET_OUTBOUND_MAILS = "select mail from OutBoundEmail as mail"
-		+ " where mail.isProcessed=false and mail.retryAttempts < :emailRetryAttempts";
+    public static final String GET_OUTBOUND_MAILS = "select mail from OutBoundEmail as mail"
+            + " where mail.isProcessed=false and mail.retryAttempts < :emailRetryAttempts";
 
-	@Query(value = GET_OUTBOUND_MAILS)
-	public List<OutBoundEmail> getAllMail(@Param("emailRetryAttempts") int emailRetryAttempts);
+    /**
+     * <p>
+     * This method is used to get all outbound emails with a specified number of email retry attempts.
+     * </p>
+     *
+     * @param emailRetryAttempts The value that denotes the number of retry attempts made for sending
+     *                           the emails is given
+     * @return {@link List<OutBoundEmail>} A list of outbound emails is filtered for the given retry attempts
+     * and retrieved from the database
+     */
+    @Query(value = GET_OUTBOUND_MAILS)
+    public List<OutBoundEmail> getAllMail(@Param("emailRetryAttempts") int emailRetryAttempts);
 
 }

@@ -16,66 +16,68 @@ import com.mdtlabs.coreplatform.notificationservice.service.SmsService;
 
 /**
  * <p>
- * This service class contain all the business logic for notification module and
- * perform all the SMS operation here.
+ * SmsServiceImpl class that implements an interface for saving and retrieving SMS messages using a repository.
  * </p>
  *
- * @author VigneshKumar created on July 22, 2022
+ * @author JeyahariniTA created on Nov 03, 2022
  */
 @Service
 public class SmsServiceImpl implements SmsService {
 
-	@Autowired
-	OutBoundSmsRepository outBoundSmsRepository;
+    @Autowired
+    OutBoundSmsRepository outBoundSmsRepository;
 
-	ModelMapper modelMapper = new ModelMapper();
+    ModelMapper modelMapper = new ModelMapper();
 
-	@Value("${app.sms-retry-attempts}")
-	private int smsRetryAttempts;
+    @Value("${app.sms-retry-attempts}")
+    private int smsRetryAttempts;
 
-	@Override
-	public boolean saveOutBoundSms(List<SmsDTO> smsDtoList) {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean saveOutBoundSms(List<SmsDTO> smsDtoList) {
 
-		List<OutBoundSMS> outBoundSmsList = new ArrayList<>();
+        List<OutBoundSMS> outBoundSmsList = new ArrayList<>();
 
-		for (SmsDTO smsDto : smsDtoList) {
-			OutBoundSMS outBoundSms = new OutBoundSMS();
-			if (!Objects.isNull(smsDto.getBody())) {
-				outBoundSms.setBody(smsDto.getBody());
-			}
-			if (!Objects.isNull(smsDto.getToPhoneNo())) {
-				outBoundSms.setPhoneNumber(smsDto.getToPhoneNo());
-			}
-			if (!Objects.isNull(smsDto.getUserName())) {
-				outBoundSms.setUserName(smsDto.getUserName());
-			}
+        for (SmsDTO smsDto : smsDtoList) {
+            OutBoundSMS outBoundSms = new OutBoundSMS();
+            if (!Objects.isNull(smsDto.getBody())) {
+                outBoundSms.setBody(smsDto.getBody());
+            }
+            if (!Objects.isNull(smsDto.getToPhoneNo())) {
+                outBoundSms.setPhoneNumber(smsDto.getToPhoneNo());
+            }
+            if (!Objects.isNull(smsDto.getUserName())) {
+                outBoundSms.setUserName(smsDto.getUserName());
+            }
 //			if (!Objects.isNull(smsDto.getNotificationId())) {
 //				outBoundSms.setNotificationId(smsDto.getNotificationId());
 //			}
-			if (!Objects.isNull(smsDto.getTenantId())) {
-				outBoundSms.setTenantId(smsDto.getTenantId());
-			}
-			if (!Objects.isNull(smsDto.getFormDataId())) {
-				outBoundSms.setFormDataId(smsDto.getFormDataId());
-			}
-			outBoundSmsList.add(outBoundSms);
-		}
+            if (!Objects.isNull(smsDto.getTenantId())) {
+                outBoundSms.setTenantId(smsDto.getTenantId());
+            }
+            if (!Objects.isNull(smsDto.getFormDataId())) {
+                outBoundSms.setFormDataId(smsDto.getFormDataId());
+            }
+            outBoundSmsList.add(outBoundSms);
+        }
 
-		outBoundSmsRepository.saveAll(outBoundSmsList);
-		return true;
-	}
+        outBoundSmsRepository.saveAll(outBoundSmsList);
+        return true;
+    }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public List<OutBoundSMS> getOutBoundSms() {
-		return outBoundSmsRepository.getAllSms(smsRetryAttempts);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    public List<OutBoundSMS> getOutBoundSms() {
+        return outBoundSmsRepository.getAllSms(smsRetryAttempts);
+    }
 
-	/**
-	 * {@inheritDoc}
-	 */
-	public List<OutBoundSMS> updateOutBoundSms(List<OutBoundSMS> outBoundSms) {
-		return outBoundSmsRepository.saveAll(outBoundSms);
-	}
+    /**
+     * {@inheritDoc}
+     */
+    public List<OutBoundSMS> updateOutBoundSms(List<OutBoundSMS> outBoundSms) {
+        return outBoundSmsRepository.saveAll(outBoundSms);
+    }
 }

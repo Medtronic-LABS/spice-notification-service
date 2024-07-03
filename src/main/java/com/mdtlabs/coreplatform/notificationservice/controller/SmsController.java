@@ -22,12 +22,10 @@ import com.mdtlabs.coreplatform.notificationservice.service.SmsTemplateService;
 
 /**
  * <p>
- * SMS Controller used to perform any action related to SMS track like read and
- * write.
+ * SMS Controller class that defines REST API endpoints for managing SMS templates and outbound SMS messages.
  * </p>
  *
- * @author Vigneshkumar created on 22 July 2022
- *
+ * @author Prabu created on 23 Mar 2023
  */
 @RestController
 @RequestMapping(value = "/sms")
@@ -38,43 +36,64 @@ public class SmsController {
 
     @Autowired
     SmsTemplateService templateService;
-    
+
     @Autowired
     private SmsTemplateService smsTemplateService;
 
+    /**
+     * <p>
+     * Saves a list of outbound SMS messages.
+     * This method takes a list of SmsDTO objects, each representing an outbound SMS message, and saves them using the SmsService.
+     * After the save operation, it returns a SuccessResponse with a success code and HTTP status.
+     * </p>
+     *
+     * @param smsDataList The list of SmsDTO objects representing the outbound SMS messages to be saved.
+     * @return A SuccessResponse indicating the success of the save operation, a success code, and an HTTP status.
+     */
     @PostMapping("/save-outboundsms")
     public SuccessResponse<String> saveOutBoundSms(@RequestBody List<SmsDTO> smsDataList) {
         smsService.saveOutBoundSms(smsDataList);
         return new SuccessResponse<>(SuccessCode.NOTIFICATION_SAVE, HttpStatus.OK);
-
     }
 
+    /**
+     * <p>
+     * Retrieves the values of an SMS template by its type.
+     * This method calls the getSmsTemplateValues method of the SmsTemplateService to fetch the SMS template values.
+     * The fetched values are wrapped in a ResponseEntity object.
+     * </p>
+     *
+     * @param templateType The type of the SMS template to fetch its values.
+     * @return A ResponseEntity containing the fetched SMS template values.
+     */
     @GetMapping("/get-sms-template-values/{templateType}")
     public ResponseEntity<SMSTemplate> getSmsTemplateValues(@PathVariable("templateType") String templateType) {
         return ResponseEntity.ok().body(templateService.getSmsTemplateValues(templateType));
     }
-    
+
     /**
      * <p>
-     * Gets list of SMS template by type.
+     * Retrieves a list of SMS templates by their types.
+     * This method takes a list of types and calls the getSMSTemplates method of the SmsTemplateService to fetch the SMS templates.
      * </p>
      *
-     * @param list - list of type
-     * @return List - list of sms template
+     * @param list The list of types of the SMS templates to be fetched.
+     * @return A list of SMSTemplate objects representing the fetched SMS templates.
      */
     @PostMapping("/get-sms-template")
     public List<SMSTemplate> getSMSTemplates(@RequestBody List<String> list) {
         return smsTemplateService.getSMSTemplates(list);
     }
-    
-    
+
     /**
      * <p>
-     * Saves out bound sms values in list.
+     * Saves a list of outbound SMS messages.
+     * This method takes a list of OutBoundSMS objects, each representing an outbound SMS message, and updates them using the SmsService.
+     * After the update operation, it returns a list of updated OutBoundSMS objects.
      * </p>
      *
-     * @param outBoundSmsList - list of out bound sms
-     * @return List - list of out bound sms
+     * @param outBoundSmsList The list of OutBoundSMS objects representing the outbound SMS messages to be updated.
+     * @return A list of OutBoundSMS objects representing the updated outbound SMS messages.
      */
     @PostMapping("/save-outboundsms-values")
     public List<OutBoundSMS> saveOutBoundSmsValues(@RequestBody List<OutBoundSMS> outBoundSmsList) {

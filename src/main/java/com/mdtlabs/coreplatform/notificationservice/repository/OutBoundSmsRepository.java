@@ -11,21 +11,27 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 
 /**
  * <p>
- * This is the repository class for communicate link between server side and
- * database. This class used to perform all the notification related action in
- * database. In query annotation (nativeQuery = true) the below query perform
- * like SQL. Otherwise its perform like HQL default value for nativeQuery FALSE
+ * OutBoundSmsRepository is a java interface that extends the `JpaRepository`
+ * interface for the `OutBoundSMS` entity.
  * </p>
  *
  * @author VigneshKumar created on Oct 16, 2020
- *
  */
 @Repository
 public interface OutBoundSmsRepository extends JpaRepository<OutBoundSMS, Long> {
 
-	public static final String GET_OUTBOUND_SMS = "From OutBoundSMS outBoundSMS where "
-		+ "outBoundSMS.isProcessed=false and outBoundSMS.retryAttempts < :smsRetryAttempts";
+    public static final String GET_OUTBOUND_SMS = "From OutBoundSMS outBoundSMS where "
+            + "outBoundSMS.isProcessed=false and outBoundSMS.retryAttempts < :smsRetryAttempts";
 
-	@Query(value = GET_OUTBOUND_SMS)
-	public List<OutBoundSMS> getAllSms(@Param("smsRetryAttempts") int smsRetryAttempts);
+    /**
+     * <p>
+     * This method is used to get all outbound SMS messages with a specified number of retry attempts.
+     * </p>
+     *
+     * @param smsRetryAttempts The value that denotes the number of retry attempts made for sending the SMS is given
+     * @return {@link List<OutBoundSMS>} A list of OutBoundSMS is filtered for the given retry attempts and retrieved
+     * from the database
+     */
+    @Query(value = GET_OUTBOUND_SMS)
+    public List<OutBoundSMS> getAllSms(@Param("smsRetryAttempts") int smsRetryAttempts);
 }
