@@ -127,8 +127,6 @@ class SmsSchedulerTest {
     @ValueSource(strings = {"123"})
     void sendSms(String id) {
         ReflectionTestUtils.setField(smsScheduler, "enableSMSNotificationSNS", "true");
-        ReflectionTestUtils.setField(smsScheduler, "awsAccessKey", "awsKey");
-        ReflectionTestUtils.setField(smsScheduler, "awsSecretKey", "awsSecretKey");
         ReflectionTestUtils.setField(smsScheduler, "serverRegion", "us-east-1");
 
         MockedStatic<AmazonSNSClientBuilder> amazonSNSClientBuilder = mockStatic(AmazonSNSClientBuilder.class);

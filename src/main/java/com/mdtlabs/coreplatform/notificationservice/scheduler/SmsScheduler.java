@@ -66,12 +66,6 @@ public class SmsScheduler {
     @Value("${app.enable-sms-notification-sns}")
     private String enableSMSNotificationSNS;
 
-    @Value("${app.aws-access-key}")
-    private String awsAccessKey;
-
-    @Value("${app.aws-secret-key}")
-    private String awsSecretKey;
-
     @Value("${app.aws-region}")
     private String serverRegion;
 
@@ -142,9 +136,7 @@ public class SmsScheduler {
             List<OutBoundSMS> smsListToUpdate = new ArrayList<>();
             if (!smsList.isEmpty()) {
                 for (OutBoundSMS outBoundSms : smsList) {
-                    BasicAWSCredentials awsCredentials = new BasicAWSCredentials(awsAccessKey, awsSecretKey);
-                    AmazonSNS snsClient = AmazonSNSClientBuilder.standard().withRegion(serverRegion)
-                            .withCredentials(new AWSStaticCredentialsProvider(awsCredentials)).build();
+                    AmazonSNS snsClient = AmazonSNSClientBuilder.standard().withRegion(serverRegion).build();
                     PublishRequest request = new PublishRequest();
                     request.withMessage(outBoundSms.getBody()).withPhoneNumber(outBoundSms.getPhoneNumber());
                     PublishResult publishResult = snsClient.publish(request);
