@@ -3,7 +3,6 @@ package com.mdtlabs.coreplatform.notificationservice.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,8 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.SmsDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplate;
-import com.mdtlabs.coreplatform.notificationservice.message.SuccessCode;
-import com.mdtlabs.coreplatform.notificationservice.message.SuccessResponse;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsService;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsTemplateService;
 
@@ -51,9 +48,8 @@ public class SmsController {
      * @return A SuccessResponse indicating the success of the save operation, a success code, and an HTTP status.
      */
     @PostMapping("/save-outboundsms")
-    public SuccessResponse<String> saveOutBoundSms(@RequestBody List<SmsDTO> smsDataList) {
-        smsService.saveOutBoundSms(smsDataList);
-        return new SuccessResponse<>(SuccessCode.NOTIFICATION_SAVE, HttpStatus.OK);
+    public boolean saveOutBoundSms(@RequestBody List<SmsDTO> smsDataList) {
+        return smsService.saveOutBoundSms(smsDataList);
     }
 
     /**

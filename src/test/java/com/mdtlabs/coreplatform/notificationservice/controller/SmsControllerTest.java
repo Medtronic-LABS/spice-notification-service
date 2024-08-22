@@ -56,9 +56,8 @@ class SmsControllerTest {
         when(smsService.saveOutBoundSms(smsDataList)).thenReturn(Constants.BOOLEAN_TRUE);
 
         //then
-        SuccessResponse<String> successResponse = smsController.saveOutBoundSms(smsDataList);
-        Assertions.assertEquals(HttpStatus.OK, successResponse.getStatusCode());
-        Assertions.assertNotNull(successResponse);
+        boolean response = smsController.saveOutBoundSms(smsDataList);
+        Assertions.assertEquals(Boolean.TRUE, response);
     }
 
     @Test

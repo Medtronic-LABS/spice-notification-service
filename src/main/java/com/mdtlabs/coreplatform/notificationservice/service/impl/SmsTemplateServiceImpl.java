@@ -29,7 +29,7 @@ public class SmsTemplateServiceImpl implements SmsTemplateService {
      */
     @Override
     public SMSTemplate getSmsTemplateValues(String templateType) {
-        return smsTemplateRepository.findByType(templateType);
+        return smsTemplateRepository.findByType(templateType.toUpperCase());
     }
 
     /**
