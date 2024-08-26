@@ -38,34 +38,33 @@ public class SmsServiceImpl implements SmsService {
     @Override
     public boolean saveOutBoundSms(List<SmsDTO> smsDtoList) {
 
-        List<OutBoundSMS> outBoundSmsList = new ArrayList<>();
+		List<OutBoundSMS> outBoundSmsList = new ArrayList<>();
+		for (SmsDTO smsDto : smsDtoList) {
+			OutBoundSMS outBoundSms = new OutBoundSMS();
+			if (!Objects.isNull(smsDto.getBody())) {
+				outBoundSms.setBody(smsDto.getBody());
+			}
+			if (!Objects.isNull(smsDto.getToPhoneNo())) {
+				outBoundSms.setPhoneNumber(smsDto.getToPhoneNo());
+			}
+			if (!Objects.isNull(smsDto.getUserName())) {
+				outBoundSms.setUserName(smsDto.getUserName());
+			}
+			if (!Objects.isNull(smsDto.getNotificationId())) {
+				outBoundSms.setNotificationId(smsDto.getNotificationId());
+			}
+			if (!Objects.isNull(smsDto.getTenantId())) {
+				outBoundSms.setTenantId(smsDto.getTenantId());
+			}
+			if (!Objects.isNull(smsDto.getFormDataId())) {
+				outBoundSms.setFormDataId(smsDto.getFormDataId());
+			}
+			outBoundSmsList.add(outBoundSms);
+		}
+		outBoundSmsRepository.saveAll(outBoundSmsList);
+		return true;
 
-        for (SmsDTO smsDto : smsDtoList) {
-            OutBoundSMS outBoundSms = new OutBoundSMS();
-            if (!Objects.isNull(smsDto.getBody())) {
-                outBoundSms.setBody(smsDto.getBody());
-            }
-            if (!Objects.isNull(smsDto.getToPhoneNo())) {
-                outBoundSms.setPhoneNumber(smsDto.getToPhoneNo());
-            }
-            if (!Objects.isNull(smsDto.getUserName())) {
-                outBoundSms.setUserName(smsDto.getUserName());
-            }
-//			if (!Objects.isNull(smsDto.getNotificationId())) {
-//				outBoundSms.setNotificationId(smsDto.getNotificationId());
-//			}
-            if (!Objects.isNull(smsDto.getTenantId())) {
-                outBoundSms.setTenantId(smsDto.getTenantId());
-            }
-            if (!Objects.isNull(smsDto.getFormDataId())) {
-                outBoundSms.setFormDataId(smsDto.getFormDataId());
-            }
-            outBoundSmsList.add(outBoundSms);
-        }
-
-        outBoundSmsRepository.saveAll(outBoundSmsList);
-        return true;
-    }
+	}
 
     /**
      * {@inheritDoc}
