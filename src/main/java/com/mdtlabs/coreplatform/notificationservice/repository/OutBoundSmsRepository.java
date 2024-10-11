@@ -21,7 +21,8 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 public interface OutBoundSmsRepository extends JpaRepository<OutBoundSMS, Long> {
 
     public static final String GET_OUTBOUND_SMS = "From OutBoundSMS outBoundSMS where "
-            + "outBoundSMS.isProcessed=false and outBoundSMS.retryAttempts < :smsRetryAttempts";
+            + "outBoundSMS.isProcessed=false and outBoundSMS.retryAttempts < :smsRetryAttempts and "
+            + "outBoundSMS.isActive=true and outBoundSMS.isDeleted=false";
 
     /**
      * <p>

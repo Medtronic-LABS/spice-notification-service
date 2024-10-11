@@ -19,7 +19,8 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplate;
 @Repository
 public interface SmsTemplateRepository extends JpaRepository<SMSTemplate, Long> {
 
-    public static final String GET_SMS_TEMPLATE = "FROM SMSTemplate as st WHERE st.type in (:list)";
+    public static final String GET_SMS_TEMPLATE = "FROM SMSTemplate as st WHERE st.type in (:list) and "
+            + "st.isActive=true and st.isDeleted=false";
 
     /**
      * <p>
@@ -42,6 +43,6 @@ public interface SmsTemplateRepository extends JpaRepository<SMSTemplate, Long> 
      * @return {@link SMSTemplate} The SMSTemplate for the given template type is retrieved from the
      * database and returned
      */
-    SMSTemplate findByType(String templateType);
+    SMSTemplate findByTypeAndIsActiveTrueAndIsDeletedFalse(String templateType);
 
 }
