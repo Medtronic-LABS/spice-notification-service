@@ -23,7 +23,8 @@ public interface EmailTemplateRepository
         extends JpaRepository<EmailTemplate, Long>, PagingAndSortingRepository<EmailTemplate, Long> {
 
     public static final String GET_TEMPLATE_BY_TYPE = "select emailTemplate from EmailTemplate "
-            + "as emailTemplate where emailTemplate.type = :type and emailTemplate.appType = :appType";
+            + "as emailTemplate where emailTemplate.type = :type and emailTemplate.appType = :appType and "
+            + "emailTemplate.isActive = true and emailTemplate.isDeleted = false";
 
     /**
      * <p>

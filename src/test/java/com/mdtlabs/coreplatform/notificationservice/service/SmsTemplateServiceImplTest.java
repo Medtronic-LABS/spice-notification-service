@@ -39,10 +39,10 @@ class SmsTemplateServiceImplTest {
     void getSmsTemplateValues() {
         //given
         SMSTemplate smsTemplate = TestDataProvider.getSmsTemplate();
-        smsTemplate.setId(1);
+        smsTemplate.setId(1L);
 
         //when
-        when(smsTemplateRepository.findByType(Constants.TEMPLATE_TYPE_ENROLL_PATIENT)).thenReturn(smsTemplate);
+        when(smsTemplateRepository.findByTypeAndIsActiveTrueAndIsDeletedFalse(Constants.TEMPLATE_TYPE_ENROLL_PATIENT)).thenReturn(smsTemplate);
 
         //then
         SMSTemplate result = smsTemplateService.getSmsTemplateValues(Constants.TEMPLATE_TYPE_ENROLL_PATIENT);
@@ -54,7 +54,7 @@ class SmsTemplateServiceImplTest {
     void getSMSTemplates() {
         //given
         SMSTemplate smsTemplate = TestDataProvider.getSmsTemplate();
-        smsTemplate.setId(1);
+        smsTemplate.setId(1L);
         List<SMSTemplate> smsTemplates = List.of(smsTemplate);
 
         //when

@@ -79,7 +79,7 @@ class SmsControllerTest {
     void getSMSTemplates() {
         //given
         SMSTemplate smsTemplate = TestDataProvider.getSmsTemplate();
-        smsTemplate.setId(1);
+        smsTemplate.setId(1L);
         List<SMSTemplate> smsTemplates = List.of(smsTemplate);
 
         //when

@@ -21,7 +21,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundEmail;
 public interface OutBoundEmailRepository extends JpaRepository<OutBoundEmail, Long> {
 
     public static final String GET_OUTBOUND_MAILS = "select mail from OutBoundEmail as mail"
-            + " where mail.isProcessed=false and mail.retryAttempts < :emailRetryAttempts";
+            + " where mail.isProcessed=false and mail.retryAttempts < :emailRetryAttempts and mail.isActive=true and mail.isDeleted=false";
 
     /**
      * <p>
