@@ -80,7 +80,7 @@ public class TestDataProvider {
         EmailDTO emailDTO = new EmailDTO();
         emailDTO.setBcc(Constants.EMAIL);
         emailDTO.setTo(getUser().getUsername());
-        emailDTO.setFormDataId(getUser().getId());
+        emailDTO.setFormDataId(getUser().getId().toString());
         emailDTO.setFormName(Constants.EMAIL_FORM_USER);
         emailDTO.setSubject(Constants.SUCCESS);
         emailDTO.setToMails(TestConstants.USER_NAME);
