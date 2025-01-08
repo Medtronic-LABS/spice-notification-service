@@ -63,6 +63,7 @@ app:
    digimiles-type: ${DIGIMILES_SMS_TYPE}
    digimiles-dlr: ${DIGIMILES_SMS_DLR}
    digimiles-sender: ${DIGIMILES_SMS_SENDER}
+   auth-token-time-limit-in-minutes: ${AUTH_TOKEN_TIME_LIMIT_IN_MINUTES:240}
 
    shedlock:
       sms:
