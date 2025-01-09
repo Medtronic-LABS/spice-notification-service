@@ -50,11 +50,13 @@ class SmsServiceImplTest {
         smsDTO.setUserName("testUserName");
         smsDTO.setNotificationId(1L);
         smsDTO.setTenantId(1L);
+        smsDTO.setFormDataId("123456");
         outBoundSms.setBody(smsDTO.getBody());
         outBoundSms.setPhoneNumber(smsDTO.getToPhoneNo());
         outBoundSms.setUserName(smsDTO.getUserName());
-//        outBoundSms.setNotificationId(smsDTO.getNotificationId());
+        outBoundSms.setNotificationId(smsDTO.getNotificationId());
         outBoundSms.setTenantId(smsDTO.getTenantId());
+        outBoundSms.setFormDataId(smsDTO.getFormDataId());
         List<OutBoundSMS> outBoundSMSList = List.of(outBoundSms);
         List<SmsDTO> smsDTOList = List.of(smsDTO);
 
@@ -90,7 +92,7 @@ class SmsServiceImplTest {
         outBoundSms.setBody("testBody");
         outBoundSms.setPhoneNumber("9090909090");
         outBoundSms.setUserName("testUserName");
-//        outBoundSms.setNotificationId(1L);
+        outBoundSms.setNotificationId(1L);
         outBoundSms.setTenantId(1L);
         List<OutBoundSMS> outBoundSMSList = List.of(outBoundSms);
 
@@ -111,7 +113,7 @@ class SmsServiceImplTest {
         outBoundSms.setBody("testBody");
         outBoundSms.setPhoneNumber("9090909090");
         outBoundSms.setUserName("testUserName");
-//        outBoundSms.setNotificationId(1L);
+        outBoundSms.setNotificationId(1L);
         outBoundSms.setTenantId(1L);
         List<OutBoundSMS> outBoundSMSList = List.of(outBoundSms);
 

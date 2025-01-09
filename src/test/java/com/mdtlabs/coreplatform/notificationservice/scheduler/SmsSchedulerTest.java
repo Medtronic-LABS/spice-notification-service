@@ -7,6 +7,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockConstruction;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -26,10 +27,16 @@ import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockedConstruction;
 import org.mockito.MockedStatic;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import com.amazonaws.services.sns.AmazonSNS;
@@ -39,6 +46,7 @@ import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsService;
 import com.mdtlabs.coreplatform.notificationservice.util.TestConstants;
 import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;
+import org.springframework.web.client.RestTemplate;
 
 
 @ExtendWith(MockitoExtension.class)
@@ -50,6 +58,8 @@ class SmsSchedulerTest {
 
     @Mock
     SmsService smsService;
+
+    MockedConstruction<RestTemplate> restTemplateMockedConstruction;
 
     @Test
     void sendEmailUsingSmtp() {
@@ -160,5 +170,60 @@ class SmsSchedulerTest {
         smsScheduler.sendSMS();
         verify(smsService, times(1)).getOutBoundSms();
         amazonSNSClientBuilder.close();
+    }
+
+    @Test
+    void sendSMSUsingDigimiles_NotificationsDisabled() {
+        //given
+        ReflectionTestUtils.setField(smsScheduler, "enableSMSNotificationDigimiles", "false");
+
+        //then
+        smsScheduler.sendSMSUsingDigimiles();
+        verify(smsService, times(0)).getOutBoundSms();
+    }
+
+    @Test
+    void sendSMSUsingDigimilesWhenEmptySmsList() {
+        //given
+        ReflectionTestUtils.setField(smsScheduler, "enableSMSNotificationDigimiles", "true");
+
+        //when
+        when(smsService.getOutBoundSms()).thenReturn(new ArrayList<>());
+
+        //then
+        smsScheduler.sendSMSUsingDigimiles();
+        verify(smsService, times(1)).getOutBoundSms();
+    }
+
+    @Test
+    void sendSMSUsingDigimiles() {
+        //given
+        ReflectionTestUtils.setField(smsScheduler, "enableSMSNotificationDigimiles", "true");
+        ReflectionTestUtils.setField(smsScheduler, "digimilesURL", "http://example.com/api");
+        ReflectionTestUtils.setField(smsScheduler, "digimilesUsername", "name");
+        ReflectionTestUtils.setField(smsScheduler, "digimilesPassword", "password");
+        ReflectionTestUtils.setField(smsScheduler, "digimilesType", "type");
+        ReflectionTestUtils.setField(smsScheduler, "digimilesDlr", "dlr");
+        ReflectionTestUtils.setField(smsScheduler, "digimilesSender", "source");
+
+        OutBoundSMS outBoundSMS = new OutBoundSMS();
+        outBoundSMS.setBody("body");
+        outBoundSMS.setPhoneNumber("123456789");
+        List<OutBoundSMS> smsList = List.of(outBoundSMS);
+        HttpHeaders headers = new HttpHeaders();
+        HttpEntity<String> entity = new HttpEntity<>(headers);
+        ResponseEntity<String> mockResponse = new ResponseEntity<>("1701|Message submitted", HttpStatus.OK);
+
+        String url = "http://example.com/api?username=name&password=password&type=type&dlr=dlr&destination=123456789&source=source&message=body";
+
+        //when
+        when(smsService.getOutBoundSms()).thenReturn(smsList);
+        restTemplateMockedConstruction = mockConstruction(RestTemplate.class, (rest, context) -> {
+            when(rest.exchange(url, HttpMethod.POST, entity, String.class)).thenReturn(mockResponse);
+        });
+
+        //then
+        smsScheduler.sendSMSUsingDigimiles();
+        verify(smsService, times(1)).getOutBoundSms();
     }
 }
