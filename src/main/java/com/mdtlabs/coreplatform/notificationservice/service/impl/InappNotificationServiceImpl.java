@@ -36,6 +36,11 @@ public class InappNotificationServiceImpl implements InappNotificationService {
     public void saveInappNotifications(List<InAppNotificationDTO> inAppNotificationList) {
         ModelMapper modelMapper = new ModelMapper();
         List<InAppNotification> inAppNotifications = modelMapper.map(inAppNotificationList, new TypeToken<List<InAppNotification>>() {}.getType());
+        Long userId = inAppNotificationList.getFirst().getUserId();
+        for (InAppNotification notification : inAppNotifications) {
+            notification.setCreatedBy(userId);
+            notification.setUpdatedBy(userId);
+        }
         inappNotificationRepository.saveAll(inAppNotifications);
     }
 
