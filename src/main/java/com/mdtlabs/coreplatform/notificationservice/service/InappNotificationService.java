@@ -23,20 +23,4 @@ public interface InappNotificationService {
      * @return
      */
     void saveInappNotifications(List<InAppNotificationDTO> inAppNotifications);
-
-    /**
-     * Updates InappNotificaation based on notification Id.
-     *
-     * @param notificationIds The unique identifier of the peer supervisor whose notifications need to be updated.
-     * @return A SuccessResponse indicating whether the update operation was successful.
-     */
-    void updateInappNotificationStatus(List<Long> notificationIds);
-
-    /**
-     * Fetch InappNotification records where notificationId matches the given id.
-     *
-     * @param userId filter based on userdId;
-     * @return List of InAppNotificationDTO entities
-     */
-    List<InAppNotificationDTO> fetchInappNotification(Long userId);
 }
