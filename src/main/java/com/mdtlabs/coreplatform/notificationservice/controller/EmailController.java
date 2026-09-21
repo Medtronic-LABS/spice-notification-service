@@ -2,7 +2,6 @@ package com.mdtlabs.coreplatform.notificationservice.controller;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,12 +11,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
-import com.mdtlabs.coreplatform.commonservice.common.model.dto.EmailDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.OutBoundEmailDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.EmailTemplate;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundEmail;
-import com.mdtlabs.coreplatform.notificationservice.message.SuccessCode;
-import com.mdtlabs.coreplatform.notificationservice.message.SuccessResponse;
 import com.mdtlabs.coreplatform.notificationservice.service.EmailService;
 
 /**
@@ -36,20 +32,6 @@ public class EmailController {
     private EmailService emailService;
 
     private ModelMapper modelMapper = new ModelMapper();
-
-    /**
-     * <p>
-     * This method is used to send email notification using the given email dto.
-     * </p>
-     *
-     * @param emailDto {@link EmailDTO} The notification email that need to be sent is given
-     * @return {@link SuccessResponse<Boolean>} The notification email is sent and returned with the status
-     */
-    @PostMapping(value = "/send-email")
-    public SuccessResponse<Boolean> sendEmailNotification(@RequestBody EmailDTO emailDto) {
-        return new SuccessResponse<>(SuccessCode.SEND_EMAIL_USING_SMTP,
-                emailService.sendEmailNotification(emailDto), HttpStatus.OK);
-    }
 
     /**
      * <p>

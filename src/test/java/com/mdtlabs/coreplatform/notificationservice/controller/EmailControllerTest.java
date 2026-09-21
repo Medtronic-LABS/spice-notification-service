@@ -13,11 +13,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
-import com.mdtlabs.coreplatform.commonservice.common.model.dto.EmailDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.OutBoundEmailDTO;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.EmailTemplate;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundEmail;
-import com.mdtlabs.coreplatform.notificationservice.message.SuccessResponse;
 import com.mdtlabs.coreplatform.notificationservice.service.EmailService;
 import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;
 
@@ -41,20 +39,6 @@ class EmailControllerTest {
 
     @Mock
     private ModelMapper modelMapper;
-
-    @Test
-    void sendEmailNotification() {
-        //given
-        EmailDTO emailDTO = TestDataProvider.getEmailDTO();
-
-        //when
-        when(emailService.sendEmailNotification(emailDTO)).thenReturn(Constants.BOOLEAN_TRUE);
-
-        //then
-        SuccessResponse<Boolean> successResponse = emailController.sendEmailNotification(emailDTO);
-        Assertions.assertEquals(HttpStatus.OK, successResponse.getStatusCode());
-        Assertions.assertNotNull(successResponse);
-    }
 
     @Test
     void getEmailTemplate() {

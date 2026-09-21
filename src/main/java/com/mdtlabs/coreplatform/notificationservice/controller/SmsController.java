@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.SmsDTO;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplate;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsService;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsTemplateService;
@@ -33,9 +32,6 @@ public class SmsController {
 
     @Autowired
     SmsTemplateService templateService;
-
-    @Autowired
-    private SmsTemplateService smsTemplateService;
 
     /**
      * <p>
@@ -65,35 +61,6 @@ public class SmsController {
     @GetMapping("/get-sms-template-values/{templateType}")
     public ResponseEntity<SMSTemplate> getSmsTemplateValues(@PathVariable("templateType") String templateType) {
         return ResponseEntity.ok().body(templateService.getSmsTemplateValues(templateType));
-    }
-
-    /**
-     * <p>
-     * Retrieves a list of SMS templates by their types.
-     * This method takes a list of types and calls the getSMSTemplates method of the SmsTemplateService to fetch the SMS templates.
-     * </p>
-     *
-     * @param list The list of types of the SMS templates to be fetched.
-     * @return A list of SMSTemplate objects representing the fetched SMS templates.
-     */
-    @PostMapping("/get-sms-template")
-    public List<SMSTemplate> getSMSTemplates(@RequestBody List<String> list) {
-        return smsTemplateService.getSMSTemplates(list);
-    }
-
-    /**
-     * <p>
-     * Saves a list of outbound SMS messages.
-     * This method takes a list of OutBoundSMS objects, each representing an outbound SMS message, and updates them using the SmsService.
-     * After the update operation, it returns a list of updated OutBoundSMS objects.
-     * </p>
-     *
-     * @param outBoundSmsList The list of OutBoundSMS objects representing the outbound SMS messages to be updated.
-     * @return A list of OutBoundSMS objects representing the updated outbound SMS messages.
-     */
-    @PostMapping("/save-outboundsms-values")
-    public List<OutBoundSMS> saveOutBoundSmsValues(@RequestBody List<OutBoundSMS> outBoundSmsList) {
-        return smsService.updateOutBoundSms(outBoundSmsList);
     }
 
 }

@@ -1,7 +1,5 @@
 package com.mdtlabs.coreplatform.notificationservice.service;
 
-import java.util.List;
-
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Assertions;
@@ -48,21 +46,5 @@ class SmsTemplateServiceImplTest {
         SMSTemplate result = smsTemplateService.getSmsTemplateValues(Constants.TEMPLATE_TYPE_ENROLL_PATIENT);
         Assertions.assertNotNull(result);
         Assertions.assertEquals(1, result.getId());
-    }
-
-    @Test
-    void getSMSTemplates() {
-        //given
-        SMSTemplate smsTemplate = TestDataProvider.getSmsTemplate();
-        smsTemplate.setId(1L);
-        List<SMSTemplate> smsTemplates = List.of(smsTemplate);
-
-        //when
-        when(smsTemplateRepository.getSMSTemplates(Constants.TEMPLATE_LIST)).thenReturn(smsTemplates);
-
-        //then
-        List<SMSTemplate> result = smsTemplateService.getSMSTemplates(List.of(Constants.TEMPLATE_TYPE_ENROLL_PATIENT));
-        Assertions.assertNotNull(result);
-        Assertions.assertEquals(1, result.get(0).getId());
     }
 }

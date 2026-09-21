@@ -16,9 +16,7 @@ import org.springframework.http.ResponseEntity;
 
 import com.mdtlabs.coreplatform.commonservice.common.Constants;
 import com.mdtlabs.coreplatform.commonservice.common.model.dto.SmsDTO;
-import com.mdtlabs.coreplatform.commonservice.common.model.entity.OutBoundSMS;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplate;
-import com.mdtlabs.coreplatform.notificationservice.message.SuccessResponse;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsService;
 import com.mdtlabs.coreplatform.notificationservice.service.SmsTemplateService;
 import com.mdtlabs.coreplatform.notificationservice.util.TestDataProvider;
@@ -40,9 +38,6 @@ class SmsControllerTest {
 
     @Mock
     private SmsService smsService;
-
-    @Mock
-    private SmsTemplateService smsTemplateService;
 
     @Mock
     private SmsTemplateService templateService;
@@ -75,36 +70,4 @@ class SmsControllerTest {
         Assertions.assertNotNull(response);
     }
 
-    @Test
-    void getSMSTemplates() {
-        //given
-        SMSTemplate smsTemplate = TestDataProvider.getSmsTemplate();
-        smsTemplate.setId(1L);
-        List<SMSTemplate> smsTemplates = List.of(smsTemplate);
-
-        //when
-        when(smsTemplateService.getSMSTemplates(Constants.TEMPLATE_LIST)).thenReturn(smsTemplates);
-
-        //then
-        List<SMSTemplate> response = smsController.getSMSTemplates(Constants.TEMPLATE_LIST);
-        Assertions.assertNotNull(response);
-        Assertions.assertEquals(1, response.size());
-        Assertions.assertEquals(smsTemplates, response);
-    }
-
-    @Test
-    void saveOutBoundSmsValues() {
-        //given
-        OutBoundSMS outBoundSMS = TestDataProvider.getOutBoundSMS();
-        outBoundSMS.setId(1L);
-        List<OutBoundSMS> outBoundSMSList = List.of(outBoundSMS);
-
-        //when
-        when(smsService.updateOutBoundSms(outBoundSMSList)).thenReturn(outBoundSMSList);
-
-        //then
-        List<OutBoundSMS> result = smsController.saveOutBoundSmsValues(outBoundSMSList);
-        Assertions.assertNotNull(result);
-        Assertions.assertEquals(1, result.get(0).getId());
-    }
 }
