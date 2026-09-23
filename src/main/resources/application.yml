@@ -26,9 +26,10 @@ spring:
      scheduling:
        email: ${MAIL_SEND}
        sms: ${ENABLE_SMS_NOTIFICATION}
-   redis:
-      host: ${REDIS_HOST}
-      port: ${REDIS_PORT}
+   data:
+      redis:
+         host: ${REDIS_HOST}
+         port: ${REDIS_PORT}
 #      password: ${REDIS_PASSWORD}
          
 scheduler:
@@ -101,7 +102,7 @@ management:
         include: "info,health"
   info:
     env:
-      enabled: true
+      access: read-only
   endpoint:
     info:
       enabled: true
