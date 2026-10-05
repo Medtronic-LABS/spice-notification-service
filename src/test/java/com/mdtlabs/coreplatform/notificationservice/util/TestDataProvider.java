@@ -157,7 +157,7 @@ public class TestDataProvider {
             mimeMessage.setRecipients(Message.RecipientType.BCC, InternetAddress
                     .parse(StringUtils.isNotBlank(getEmailDTO().getBcc())
                             ? getEmailDTO().getBcc() : Constants.EMPTY, false));
-        } catch (Exception exception) {
+        } catch (Exception _) {
             return mimeMessage;
         }
         return mimeMessage;
