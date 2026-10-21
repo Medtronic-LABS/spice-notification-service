@@ -1,5 +1,6 @@
 package com.mdtlabs.coreplatform.notificationservice.repository;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
@@ -26,6 +27,8 @@ public interface EmailTemplateRepository
             + "as emailTemplate where emailTemplate.type = :type and emailTemplate.appType = :appType and "
             + "emailTemplate.isActive = true and emailTemplate.isDeleted = false";
 
+    public static final String EMAIL_TEMPLATE_VALUES_ATTRIBUTE = "emailTemplateValues";
+
     /**
      * <p>
      * This method used to get an email template based on its type and application type.
@@ -34,8 +37,9 @@ public interface EmailTemplateRepository
      * @param type    {@link String} The type of email template for which the email template is being retrieved is given
      * @param appType {@link String} The type of application for which the email template is being retrieved is given
      * @return {@link EmailTemplate} The email template for the given type and app type is retrieved from the database
-     * and returned
+     * and returned along with its template values
      */
+    @EntityGraph(attributePaths = {EMAIL_TEMPLATE_VALUES_ATTRIBUTE})
     @Query(value = GET_TEMPLATE_BY_TYPE)
     public EmailTemplate getTemplate(@Param(Constants.TYPE) String type, @Param(Constants.APP_TYPE) String appType);
 

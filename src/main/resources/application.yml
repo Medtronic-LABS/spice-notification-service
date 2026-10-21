@@ -18,6 +18,8 @@ spring:
       url: ${DATABASE_URL}
       username : ${DATABASE_USERNAME}
       password : ${DATABASE_PASSWORD}
+   jpa:
+      open-in-view: ${JPA_OPEN_IN_VIEW:false}
    servlet:
       multipart:
          max-file-size: 15MB
