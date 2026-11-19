@@ -45,7 +45,6 @@ app:
    auth-service: ${AUTH_SERVICE}
    # ES256 public key (base64-encoded X.509 DER) used to verify an inbound X-Internal-Assertion.
    internal-assertion-public-key: ${INTERNAL_ASSERTION_PUBLIC_KEY:}
-   sendgrid-apikey: 1234
    mail-from: ${MAIL_FROM}
    mail-host: ${MAIL_HOST}
    mail-port: ${MAIL_PORT:587}
