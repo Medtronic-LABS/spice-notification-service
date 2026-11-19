@@ -55,9 +55,6 @@ public class EmailServiceImpl implements EmailService {
 
     private RestTemplate restService = new RestTemplate();
 
-    @Value("${app.sendgrid-apikey}")
-    private String sendgridApikey;
-
     @Value("${app.mail-from}")
     private String mailFrom;
 
