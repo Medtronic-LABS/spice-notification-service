@@ -52,8 +52,6 @@ app:
    mail-password: ${MAIL_PASSWORD}
    mail-send: ${MAIL_SEND}
    file-path: ${FILE_DIR_PATH}
-   public-key: public_key.der
-   private-key: private_key.der
    email-retry-attempts: 3
    sms-retry-attempts: 3
    twilio-account-sid: ${TWILIO_ACCOUNT_SID:tyretyey436435}
