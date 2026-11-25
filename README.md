@@ -186,3 +186,6 @@ The service includes schedulers for:
 
 ## License
 [Add appropriate license information]
+
+## Training pipeline build test (UHIS-3553)
+Test-only note added directly on uhis-training to exercise the feature/hotfix build path of the training pipeline (MODE=build: build, push training-<sha7>-<ts>, auto-deploy). No code change.
