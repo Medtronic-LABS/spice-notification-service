@@ -185,7 +185,8 @@ The service includes schedulers for:
 5. Maintain code coverage standards
 
 ## License
-[Add appropriate license information]
+
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Training pipeline build test (UHIS-3553)
 Test-only note added directly on uhis-training to exercise the feature/hotfix build path of the training pipeline (MODE=build: build, push training-<sha7>-<ts>, auto-deploy). No code change.
