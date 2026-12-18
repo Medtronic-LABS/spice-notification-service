@@ -2,8 +2,8 @@ package com.mdtlabs.coreplatform.notificationservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration;
-import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
+import org.springframework.boot.data.redis.autoconfigure.DataRedisRepositoriesAutoConfiguration;
+import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration;
 // import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.ComponentScan;
@@ -22,7 +22,7 @@ import net.javacrumbs.shedlock.spring.annotation.EnableSchedulerLock;
  * @author Vigneshkumar created on Jun 30, 2022.
  */
 @SpringBootApplication(exclude = {UserDetailsServiceAutoConfiguration.class,
-        RedisRepositoriesAutoConfiguration.class})
+        DataRedisRepositoriesAutoConfiguration.class})
 @ComponentScan(value = Constants.PACKAGE_CORE_PLATFORM)
 // @EnableEurekaClient
 @EnableScheduling

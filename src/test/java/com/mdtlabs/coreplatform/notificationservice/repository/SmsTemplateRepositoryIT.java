@@ -1,6 +1,7 @@
 package com.mdtlabs.coreplatform.notificationservice.repository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import tools.jackson.databind.json.JsonMapper;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -16,8 +17,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplate;
 import com.mdtlabs.coreplatform.commonservice.common.model.entity.SMSTemplateValues;
 
@@ -47,7 +48,7 @@ class SmsTemplateRepositoryIT extends PostgresRepositoryTestSupport {
     @Autowired
     private EntityManager entityManager;
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = JsonMapper.builder().build();
 
     private Long templateId;
 
@@ -113,7 +114,7 @@ class SmsTemplateRepositoryIT extends PostgresRepositoryTestSupport {
         assertNotNull(values);
         assertEquals(VALUE_COUNT, values.size());
         Set<String> keys = new HashSet<>();
-        values.forEach(value -> keys.add(value.get(KEY_FIELD).asText()));
+        values.forEach(value -> keys.add(value.get(KEY_FIELD).asString()));
         assertEquals(Set.of(FIRST_KEY, SECOND_KEY), keys);
     }
 }
