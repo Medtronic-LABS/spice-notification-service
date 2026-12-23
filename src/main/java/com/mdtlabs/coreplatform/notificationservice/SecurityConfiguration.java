@@ -73,11 +73,9 @@ public class SecurityConfiguration {
      *                             filter chain before the UsernamePasswordAuthenticationFilter, which is
      *                             the default filter for handling basic authentication is given
      * @return {@link SecurityFilterChain} The SecurityFilterChain that is built using http is returned
-     * @throws Exception The exception in cors is thrown
      */
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http, AuthenticationFilter authenticationFilter)
-            throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity http, AuthenticationFilter authenticationFilter) {
         authenticationFilter.setServiceName(Constants.NOTIFICATION_SERVICE);
         http.cors(cors -> cors.configurationSource(r -> {
                     CorsConfiguration configuration = new CorsConfiguration();
