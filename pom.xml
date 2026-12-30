@@ -32,7 +32,7 @@
 		<java.version>25</java.version>
 		<javax-mail.version>1.5.0-b01</javax-mail.version>
 		<springfox-version>3.0.0</springfox-version>
-		<postgres-version>42.7.0</postgres-version>
+		<postgres-version>42.7.12</postgres-version>
 		<spring-cloud.version>2026.0.0</spring-cloud.version>
 		<twilio.version>7.1.0</twilio.version>
 		<!-- JaCoCo Properties -->
