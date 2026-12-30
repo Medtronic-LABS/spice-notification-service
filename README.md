@@ -1,7 +1,7 @@
  # Notification Service
 
 ## Overview
-The Notification Service is a microservice responsible for handling all types of notifications in the MDT Labs platform. It provides capabilities for sending emails, SMS, and other types of notifications through various channels including Twilio, AWS SNS, and Digimiles. The service is designed to be scalable, reliable, and supports multiple notification providers.
+The Notification Service is a microservice responsible for handling all types of notifications in the SPICE platform. It provides capabilities for sending emails, SMS, and other types of notifications through various channels including Twilio, AWS SNS, and Digimiles. The service is designed to be scalable, reliable, and supports multiple notification providers.
 
 ## Technologies Used
 - Java 21
